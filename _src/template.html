@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="{{code}}">
+<head>
+  <meta charset="utf-8">
+  {{redirect}}
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>{{title}}</title>
+  <meta name="description" content="{{description}}">
+  <link rel="canonical" href="{{url}}">
+  {{alternates}}
+  <link rel="alternate" hreflang="x-default" href="{{site}}">
+  <meta name="theme-color" content="#F1F1F3" data-scheme="light" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0C0C0E" data-scheme="dark" media="(prefers-color-scheme: dark)">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Hakata">
+  <meta property="og:locale" content="{{locale}}">
+  <meta property="og:title" content="{{title}}">
+  <meta property="og:description" content="{{shortDescription}}">
+  <meta property="og:url" content="{{url}}">
+  <meta property="og:image" content="{{site}}site/shots/{{code}}/preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="{{h1}}">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Hakata",
+    "description": "{{shortDescription}}",
+    "inLanguage": "{{code}}",
+    "url": "{{url}}",
+    "image": "{{site}}site/shots/{{code}}/preview.png",
+    "screenshot": "{{site}}site/shots/{{code}}/main-light.webp",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Windows 10 or newer, macOS 15 or newer, Linux",
+    "downloadUrl": "https://github.com/hakata-project/hakata/releases/latest",
+    "license": "https://www.gnu.org/licenses/agpl-3.0.html",
+    "sameAs": "https://github.com/hakata-project/hakata",
+    "author": { "@type": "Person", "name": "regularentropy", "url": "https://github.com/regularentropy" },
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
+  <link rel="icon" href="{{root}}site/icon.svg" type="image/svg+xml">
+  <link rel="preload" href="{{root}}site/inter-regular.woff" as="font" type="font/woff" crossorigin>
+  <link rel="preload" href="{{root}}site/inter-semibold.woff" as="font" type="font/woff" crossorigin>
+  <script>document.documentElement.dataset.theme = localStorage.getItem("theme") ?? "";</script>
+  <link rel="stylesheet" href="{{root}}site/site.css">
+</head>
+<body>
+  <header class="field">
+    <nav class="wrap">
+      <a class="name" href="#top" id="top"><img src="{{root}}site/icon.svg" alt="" width="30" height="30">Hakata</a>
+      <a class="extra" href="#privacy">{{navPrivacy}}</a>
+      <a class="extra" href="#download">{{download}}</a>
+      <a href="https://github.com/hakata-project/hakata">GitHub</a>
+      <details id="languages">
+        <summary aria-label="{{language}}">{{short}}</summary>
+        <div>
+          {{languageLinks}}
+        </div>
+      </details>
+      <button type="button" id="theme" aria-label="{{darkTheme}}">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg>
+      </button>
+    </nav>
+
+    <div class="wrap hero">
+      <div class="intro">
+        <h1>{{h1}}</h1>
+        <p>{{lead}}</p>
+        <p class="get">
+          <a class="btn" id="get" href="#download" data-windows="{{downloadWindows}}" data-linux="{{downloadLinux}}">{{download}}</a>
+          <span>{{free}}</span>
+        </p>
+      </div>
+
+      <section class="panes" aria-label="{{exampleLabel}}">
+        <div class="source">
+          <p>{{exampleSource}}</p>
+        </div>
+        <div class="target">
+          <div class="langs" id="langs" role="group" aria-label="{{translateInto}}">
+            {{exampleButtons}}
+          </div>
+          <p class="say" id="say" lang="{{exampleLanguage}}">{{exampleTranslation}}</p>
+          <div class="tones" id="tones" role="group" aria-label="{{formality}}">
+            <button type="button" data-tone="formal">{{formal}}</button>
+            <button type="button" data-tone="informal">{{informal}}</button>
+          </div>
+        </div>
+        <p class="aside">{{exampleNote}}</p>
+      </section>
+    </div>
+  </header>
+
+  <main>
+    <section class="wrap quick">
+      <picture>
+        <source data-scheme="dark" media="(prefers-color-scheme: dark)" srcset="{{root}}site/shots/{{code}}/quick-dark.webp">
+        <img src="{{root}}site/shots/{{code}}/quick-light.webp" {{quickSize}} alt="{{quickAlt}}">
+      </picture>
+      <div>
+        <h2>{{quickTitle}}</h2>
+        <p>{{quickText}}</p>
+        <p>{{quickShortcut}}</p>
+      </div>
+    </section>
+
+    <section class="wrap window">
+      <h2>{{mainTitle}}</h2>
+      <picture>
+        <source data-scheme="dark" media="(prefers-color-scheme: dark)" srcset="{{root}}site/shots/{{code}}/main-dark.webp">
+        <img src="{{root}}site/shots/{{code}}/main-light.webp" {{mainSize}} loading="lazy" alt="{{mainAlt}}">
+      </picture>
+      <dl>
+        <div><dt>{{left}}</dt><dd>{{leftText}}</dd></div>
+        <div><dt>{{top}}</dt><dd>{{topText}}</dd></div>
+        <div><dt>{{source}}</dt><dd>{{sourceText}}</dd></div>
+        <div><dt>{{translation}}</dt><dd>{{translationText}}</dd></div>
+      </dl>
+    </section>
+
+    <section class="wrap provider">
+      <div>
+        <h2>{{providerTitle}}</h2>
+        <p>{{providerText}}</p>
+        <p>{{providerModels}}</p>
+      </div>
+      <table>
+        <thead><tr><th scope="col">{{provider}}</th><th scope="col">{{baseUrl}}</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Opper</th><td><code>https://api.opper.ai<wbr>/v3/compat</code></td></tr>
+          <tr><th scope="row">OpenRouter</th><td><code>https://openrouter.ai<wbr>/api/v1</code></td></tr>
+          <tr><th scope="row">{{local}}</th><td>{{localText}}</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="dark" id="privacy">
+      <div class="wrap privacy">
+        <h2>{{privacyTitle}}</h2>
+        <dl>
+          <div><dt>{{toProvider}}</dt><dd>{{toProviderText}}</dd></div>
+          <div><dt>{{toGitHub}}</dt><dd>{{toGitHubText}}</dd></div>
+          <div><dt>{{onDisk}}</dt><dd>{{onDiskText}}</dd></div>
+          <div><dt>{{notCovered}}</dt><dd>{{notCoveredText}}</dd></div>
+        </dl>
+        <figure>
+          <img src="{{root}}site/shots/{{code}}/secret-dark.webp" {{secretSize}} loading="lazy" alt="{{secretAlt}}">
+          <figcaption>{{secretText}}</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="wrap also">
+      <h2>{{alsoTitle}}</h2>
+      <dl>
+        {{also}}
+      </dl>
+    </section>
+  </main>
+
+  <footer class="field" id="download">
+    <div class="wrap">
+      <h2>{{download}}</h2>
+      <ul>
+        <li><b>Windows</b><span>{{windowsText}}</span><a href="https://github.com/hakata-project/hakata/releases/latest/download/Hakata-win-Setup.exe">Hakata-win-Setup.exe</a></li>
+        <li><b>Linux</b><span>{{linuxText}}</span><a href="https://github.com/hakata-project/hakata/releases/latest/download/Hakata.AppImage">Hakata.AppImage</a></li>
+        <li><b>macOS</b><span>{{macText}}</span><div><a href="https://github.com/hakata-project/hakata/releases/latest/download/Hakata-osx-arm64-Setup.pkg">Apple Silicon</a><a href="https://github.com/hakata-project/hakata/releases/latest/download/Hakata-osx-x64-Setup.pkg">Intel</a></div></li>
+      </ul>
+      <p class="links">
+        <span>© 2026 <a href="https://github.com/regularentropy">regularentropy</a></span>
+        <a href="https://github.com/hakata-project/hakata/releases">{{portable}}</a>
+        <a href="https://github.com/hakata-project/hakata/issues">{{report}}</a>
+        <a href="https://github.com/hakata-project/hakata/blob/dev/LICENSE">{{license}}</a>
+      </p>
+    </div>
+  </footer>
+
+  <script src="{{root}}site/site.js"></script>
+</body>
+</html>

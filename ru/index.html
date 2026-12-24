@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Hakata: переводчик для компьютера со своим API-ключом</title>
+  <meta name="description" content="Бесплатный переводчик с открытым кодом для Windows, macOS и Linux. Подключите OpenAI-совместимый API со своим ключом, выберите язык и тон и переводите.">
+  <link rel="canonical" href="https://gethakata.com/ru/">
+  <link rel="alternate" hreflang="en" href="https://gethakata.com/">
+  <link rel="alternate" hreflang="de" href="https://gethakata.com/de/">
+  <link rel="alternate" hreflang="es" href="https://gethakata.com/es/">
+  <link rel="alternate" hreflang="fr" href="https://gethakata.com/fr/">
+  <link rel="alternate" hreflang="ja" href="https://gethakata.com/ja/">
+  <link rel="alternate" hreflang="ru" href="https://gethakata.com/ru/">
+  <link rel="alternate" hreflang="zh-CN" href="https://gethakata.com/zh-cn/">
+  <link rel="alternate" hreflang="x-default" href="https://gethakata.com/">
+  <meta name="theme-color" content="#F1F1F3" data-scheme="light" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0C0C0E" data-scheme="dark" media="(prefers-color-scheme: dark)">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Hakata">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:title" content="Hakata: переводчик для компьютера со своим API-ключом">
+  <meta property="og:description" content="Бесплатный переводчик с открытым кодом для Windows, macOS и Linux. Работает с вашим API-ключом.">
+  <meta property="og:url" content="https://gethakata.com/ru/">
+  <meta property="og:image" content="https://gethakata.com/site/shots/ru/preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Переводчик для вашего компьютера">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Hakata",
+    "description": "Бесплатный переводчик с открытым кодом для Windows, macOS и Linux. Работает с вашим API-ключом.",
+    "inLanguage": "ru",
+    "url": "https://gethakata.com/ru/",
+    "image": "https://gethakata.com/site/shots/ru/preview.png",
+    "screenshot": "https://gethakata.com/site/shots/ru/main-light.webp",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Windows 10 or newer, macOS 15 or newer, Linux",
+    "downloadUrl": "https://github.com/hakata-project/hakata/releases/latest",
+    "license": "https://www.gnu.org/licenses/agpl-3.0.html",
+    "sameAs": "https://github.com/hakata-project/hakata",
+    "author": { "@type": "Person", "name": "regularentropy", "url": "https://github.com/regularentropy" },
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
+  <link rel="icon" href="../site/icon.svg" type="image/svg+xml">
+  <link rel="preload" href="../site/inter-regular.woff" as="font" type="font/woff" crossorigin>
+  <link rel="preload" href="../site/inter-semibold.woff" as="font" type="font/woff" crossorigin>
+  <script>document.documentElement.dataset.theme = localStorage.getItem("theme") ?? "";</script>
+  <link rel="stylesheet" href="../site/site.css">
+</head>
+<body>
+  <header class="field">
+    <nav class="wrap">
+      <a class="name" href="#top" id="top"><img src="../site/icon.svg" alt="" width="30" height="30">Hakata</a>
+      <a class="extra" href="#privacy">Приватность</a>
+      <a class="extra" href="#download">Скачать</a>
+      <a href="https://github.com/hakata-project/hakata">GitHub</a>
+      <details id="languages">
+        <summary aria-label="Язык">RU</summary>
+        <div>
+          <a href="../" lang="en">English</a>
+          <a href="../de/" lang="de">Deutsch</a>
+          <a href="../es/" lang="es">Español</a>
+          <a href="../fr/" lang="fr">Français</a>
+          <a href="../ja/" lang="ja">日本語</a>
+          <a href="../ru/" lang="ru" aria-current="page">Русский</a>
+          <a href="../zh-cn/" lang="zh-CN">简体中文</a>
+        </div>
+      </details>
+      <button type="button" id="theme" aria-label="Тёмная тема">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg>
+      </button>
+    </nav>
+
+    <div class="wrap hero">
+      <div class="intro">
+        <h1>Переводчик для вашего компьютера</h1>
+        <p>Вставьте текст, выберите язык и тон и получите перевод. Hakata работает через ваш API-ключ и ту языковую модель, которую выберете вы.</p>
+        <p class="get">
+          <a class="btn" id="get" href="#download" data-windows="Скачать для Windows" data-linux="Скачать для Linux">Скачать</a>
+          <span>Бесплатно, с открытым кодом</span>
+        </p>
+      </div>
+
+      <section class="panes" aria-label="Пример перевода">
+        <div class="source">
+          <p>Поезд опоздал, и мы пропустили начало. Не могли бы вы рассказать, что произошло?</p>
+        </div>
+        <div class="target">
+          <div class="langs" id="langs" role="group" aria-label="Перевести на">
+            <button type="button" data-lang="en" data-formal="The train was late, so we missed the beginning. Could you tell us what happened?" data-informal="The train was late, so we missed the start. Can you fill us in?">Английский</button>
+            <button type="button" data-lang="fr" data-formal="Le train avait du retard, alors nous avons manqué le début. Pourriez-vous nous dire ce qui s’est passé ?" data-informal="Le train avait du retard, alors on a raté le début. Tu peux nous dire ce qui s’est passé ?">Французский</button>
+            <button type="button" data-lang="de" data-formal="Der Zug hatte Verspätung, deshalb haben wir den Anfang verpasst. Könnten Sie uns sagen, was passiert ist?" data-informal="Der Zug hatte Verspätung, deshalb haben wir den Anfang verpasst. Kannst du uns sagen, was passiert ist?">Немецкий</button>
+            <button type="button" data-lang="es" data-formal="El tren llegó tarde, así que nos perdimos el principio. ¿Podría decirnos qué pasó?" data-informal="El tren llegó tarde, así que nos perdimos el principio. ¿Nos cuentas qué pasó?">Испанский</button>
+            <button type="button" data-lang="ja" data-formal="電車が遅れて、最初の部分を見逃してしまいました。何があったのか教えていただけますか。" data-informal="電車が遅れて、最初のほうを見逃しちゃった。何があったか教えてくれる？">Японский</button>
+          </div>
+          <p class="say" id="say" lang="en">The train was late, so we missed the beginning. Could you tell us what happened?</p>
+          <div class="tones" id="tones" role="group" aria-label="Тон">
+            <button type="button" data-tone="formal">Официальный</button>
+            <button type="button" data-tone="informal">Неформальный</button>
+          </div>
+        </div>
+        <p class="aside">Этот пример написан заранее. В программе перевод делает ваша модель.</p>
+      </section>
+    </div>
+  </header>
+
+  <main>
+    <section class="wrap quick">
+      <picture>
+        <source data-scheme="dark" media="(prefers-color-scheme: dark)" srcset="../site/shots/ru/quick-dark.webp">
+        <img src="../site/shots/ru/quick-light.webp" width="1200" height="538" alt="Окно быстрого перевода: предложение на немецком, перевод на русский и кнопки «Перевести», «Копировать», «Открыть в Hakata» и «Вставить в приложение»">
+      </picture>
+      <div>
+        <h2>Нажмите Ctrl+C дважды, чтобы перевести</h2>
+        <p>Выделите фразу в браузере, чате или документе и скопируйте её два раза подряд. Перевод откроется в небольшом окне поверх того, что вы читали. Его можно поправить, скопировать или отправить обратно кнопкой <b>Вставить в приложение</b>.</p>
+        <p>Если удобнее одно сочетание, нажмите Ctrl+Alt+T. В текущей версии оба способа работают только в Windows.</p>
+      </div>
+    </section>
+
+    <section class="wrap window">
+      <h2>Длинные тексты переводите в главном окне</h2>
+      <picture>
+        <source data-scheme="dark" media="(prefers-color-scheme: dark)" srcset="../site/shots/ru/main-dark.webp">
+        <img src="../site/shots/ru/main-light.webp" width="2320" height="1440" loading="lazy" alt="Окно Hakata с предложением на английском и его переводом на русский">
+      </picture>
+      <dl>
+        <div><dt>Слева</dt><dd>Прошлые переводы, цена каждого и общая сумма.</dd></div>
+        <div><dt>Сверху</dt><dd>Как должен звучать текст: официально или по-дружески, дословно или свободно, кто говорит и с кем.</dd></div>
+        <div><dt>Исходный текст</dt><dd>Ваш текст. Для отдельного слова можно посмотреть другие переводы.</dd></div>
+        <div><dt>Перевод</dt><dd>Результат, а под ним другие варианты. Отличия выделены зелёным.</dd></div>
+      </dl>
+    </section>
+
+    <section class="wrap provider">
+      <div>
+        <h2>Подключите модель, которая вам нужна</h2>
+        <p>Вы получаете API-ключ у провайдера и платите ему за свои переводы. Hakata проверена с Opper и OpenRouter. Другие серверы с OpenAI-совместимым API тоже можно добавить, но они не проверены.</p>
+        <p>У быстрого перевода и у каждого уровня качества («Базовый», «Стандарт», «Лучший») может быть своя модель. Дешёвая подойдёт для переписки, а для договора можно взять посильнее.</p>
+      </div>
+      <table>
+        <thead><tr><th scope="col">Провайдер</th><th scope="col">Базовый URL</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Opper</th><td><code>https://api.opper.ai<wbr>/v3/compat</code></td></tr>
+          <tr><th scope="row">OpenRouter</th><td><code>https://openrouter.ai<wbr>/api/v1</code></td></tr>
+          <tr><th scope="row">Локальный сервер</th><td>Его адрес на вашем компьютере. Не проверено.</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="dark" id="privacy">
+      <div class="wrap privacy">
+        <h2>Куда уходит ваш текст</h2>
+        <dl>
+          <div><dt>Провайдеру</dt><dd>То, что вы переводите, вместе с настройками и контекстом. То, что вы диктуете или слушаете, тоже уходит ему. Определение языка и транслитерация могут идти через провайдера, выбранного для уровня качества «Базовый», даже если переводите вы через другого.</dd></div>
+          <div><dt>На GitHub</dt><dd>Проверка новой версии при запуске и запрос списка изменений после обновления. И то и другое можно отключить.</dd></div>
+          <div><dt>Остаётся на диске</dt><dd>История, сохранённые API-ключи и озвучка. Всё это зашифровано. В Linux задайте ещё и пароль: без него ключ шифрования лежит в той же папке.</dd></div>
+          <div><dt>От чего не защитит</dt><dd>Программа, запущенная под вашей учётной записью на разблокированном компьютере, всё равно сможет это прочитать.</dd></div>
+        </dl>
+        <figure>
+          <img src="../site/shots/ru/secret-dark.webp" width="1200" height="678" loading="lazy" alt="Быстрый перевод приостановлен: в тексте, возможно, есть токен GitHub">
+          <figcaption>Скопировали вместе с текстом ключ доступа? Hakata остановится и спросит. <b>Безопасный перевод</b> отправит вместо ключа заглушку, а в готовый текст вернёт сам ключ. Программа ищет распространённые виды ключей и может пропустить другие. Ключ на снимке выдуман.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="wrap also">
+      <h2>Что ещё есть</h2>
+      <dl>
+        <div><dt>385 языков и вариантов</dt><dd>Столько их в списке. Качество перевода зависит от модели.</dd></div>
+        <div><dt>Глоссарий</dt><dd>Подскажите модели, как переводить ваши имена и термины, отдельно для каждой пары языков.</dd></div>
+        <div><dt>Пресеты</dt><dd>Один тон для рабочей почты, другой для друзей. Переключаются клавишами от Ctrl+1 до Ctrl+9.</dd></div>
+        <div><dt>Обратный перевод</dt><dd>Переведите результат обратно на исходный язык и посмотрите, что изменилось.</dd></div>
+        <div><dt>Длинные тексты</dt><dd>Переводятся по частям. С каждой новой частью модель видит конец предыдущей.</dd></div>
+        <div><dt>Транслитерация</dt><dd>Текст на японском, арабском, русском и других языках, записанный латинскими буквами.</dd></div>
+        <div><dt>Голос</dt><dd>Надиктуйте текст или послушайте перевод, если у провайдера есть речевые модели.</dd></div>
+        <div><dt>Профили</dt><dd>Работа отдельно, дом отдельно: у каждого профиля своя история, свои настройки и ключи.</dd></div>
+        <div><dt>Языки интерфейса</dt><dd>Английский, немецкий, испанский, французский, японский, русский и китайский.</dd></div>
+      </dl>
+    </section>
+  </main>
+
+  <footer class="field" id="download">
+    <div class="wrap">
+      <h2>Скачать</h2>
+      <ul>
+        <li><b>Windows</b><span>10 или новее.</span><a href="https://github.com/hakata-project/hakata/releases/latest/download/Hakata-win-Setup.exe">Hakata-win-Setup.exe</a></li>
+        <li><b>Linux</b><span>64-разрядный x86.</span><a href="https://github.com/hakata-project/hakata/releases/latest/download/Hakata.AppImage">Hakata.AppImage</a></li>
+        <li><b>macOS</b><span>15 или новее. При первом запуске, возможно, придётся разрешить программу в разделе «Системные настройки» → «Конфиденциальность и безопасность».</span><div><a href="https://github.com/hakata-project/hakata/releases/latest/download/Hakata-osx-arm64-Setup.pkg">Apple Silicon</a><a href="https://github.com/hakata-project/hakata/releases/latest/download/Hakata-osx-x64-Setup.pkg">Intel</a></div></li>
+      </ul>
+      <p class="links">
+        <span>© 2026 <a href="https://github.com/regularentropy">regularentropy</a></span>
+        <a href="https://github.com/hakata-project/hakata/releases">Портативная версия и контрольные суммы</a>
+        <a href="https://github.com/hakata-project/hakata/issues">Сообщить о проблеме</a>
+        <a href="https://github.com/hakata-project/hakata/blob/dev/LICENSE">Лицензия</a>
+      </p>
+    </div>
+  </footer>
+
+  <script src="../site/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,143 @@
+/* Colours come from src/hakata/Styles/Theme.axaml, the two hero panes from the app icon. */
+@font-face { font-family: Inter; font-weight: 400; font-display: swap; src: url(inter-regular.woff) format("woff"); }
+@font-face { font-family: Inter; font-weight: 600; font-display: swap; src: url(inter-semibold.woff) format("woff"); }
+
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#FFFFFF, #141416);
+  --ink: light-dark(#18181B, #FAFAFA);
+  --muted: light-dark(#52525B, #A1A1AA);
+  --line: light-dark(#D4D4D8, #33333A);
+  --field: light-dark(#F1F1F3, #0C0C0E);
+  --pane: light-dark(#FFFFFF, #2B2B31);
+  --pane-line: light-dark(#E5E5E5, #3F3F46);
+  --amber: #F5C518;
+  --charcoal: #18181B;
+  --source: light-dark(#18181B, #1D1D21);
+  --band: light-dark(#18181B, #0C0C0E);
+  --gap: clamp(72px, 9vw, 128px);
+}
+
+:root[data-theme=light] { color-scheme: light; }
+:root[data-theme=dark] { color-scheme: dark; }
+
+* { box-sizing: border-box; min-width: 0; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink); overflow-x: clip;
+  font: 400 17px/1.55 Inter, system-ui, "Segoe UI", "Noto Sans", sans-serif;
+}
+h1, h2, p, ul, dl, dd, figure { margin: 0; }
+h1, h2, b, dt, th { font-weight: 600; }
+:lang(ja):not(code) { font-family: Inter, "Hiragino Sans", "Yu Gothic UI", "Noto Sans JP", "Noto Sans CJK JP", sans-serif; }
+:lang(zh):not(code) { font-family: Inter, "PingFang SC", "Microsoft YaHei", "Noto Sans SC", "Noto Sans CJK SC", sans-serif; }
+h1 { font-size: clamp(36px, 4.5vw, 60px); line-height: 1.04; letter-spacing: -.04em; text-wrap: balance; }
+h2 { font-size: clamp(28px, 3vw, 40px); line-height: 1.1; letter-spacing: -.03em; text-wrap: balance; }
+h2 + p, p + p { margin-top: 16px; }
+ul { padding: 0; list-style: none; }
+img { display: block; width: 100%; height: auto; }
+a { color: inherit; text-underline-offset: .25em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+button { font: inherit; color: inherit; border: 0; padding: 0; background: none; cursor: pointer; }
+code { font: .88em/1.5 ui-monospace, Consolas, "DejaVu Sans Mono", monospace; overflow-wrap: anywhere; }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+
+.wrap { width: min(1240px, 100% - 40px); margin-inline: auto; }
+.field { background: var(--field); }
+
+nav { display: flex; align-items: center; gap: clamp(14px, 3vw, 32px); padding-block: 14px; }
+nav a { padding-block: 9px; text-decoration: none; }
+nav a:hover { text-decoration: underline; }
+nav button { display: grid; place-items: center; width: 44px; height: 44px; margin-right: -11px; }
+details { position: relative; }
+summary { padding-block: 9px; cursor: pointer; list-style: none; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: ""; display: inline-block; width: 6px; height: 6px; margin: 0 2px 3px 7px; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); }
+details div { position: absolute; z-index: 1; top: 100%; right: -12px; display: grid; min-width: 160px; padding: 6px; border: 1px solid var(--pane-line); border-radius: 10px; background: var(--pane); }
+details div a { padding: 9px 12px; border-radius: 6px; }
+details [aria-current] { font-weight: 600; }
+.name { display: flex; align-items: center; gap: 10px; margin-right: auto; font-size: 21px; font-weight: 600; letter-spacing: -.03em; }
+.name img { width: 30px; }
+
+.hero {
+  display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(36px, 6vw, 88px);
+  padding-block: clamp(32px, 5vw, 72px) clamp(56px, 7vw, 96px);
+}
+.intro p { max-width: 30em; margin-top: 24px; color: var(--muted); }
+.intro .get { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 32px; }
+.btn { padding: 13px 22px; border-radius: 10px; background: var(--amber); color: var(--charcoal); font-weight: 600; text-decoration: none; }
+.btn:hover { background: #F7CE38; }
+
+/* As in the icon: the target pane has a ring in the background colour that cuts into the source pane. */
+.source { width: 82%; padding: 30px 32px 92px; border-radius: 26px; background: var(--source); color: #A1A1AA; font-size: clamp(18px, 1.7vw, 21px); line-height: 1.45; }
+.target { position: relative; width: 90%; margin: -58px 0 0 auto; padding: 18px 32px 26px; border-radius: 26px; background: var(--pane); box-shadow: 0 0 0 12px var(--field); }
+.langs { display: flex; flex-wrap: wrap; gap: 0 20px; font-size: 15px; }
+.langs button { min-height: 44px; color: var(--muted); }
+.langs button:hover, .langs [aria-pressed=true] { color: var(--ink); }
+.langs [aria-pressed=true] { font-weight: 600; }
+.say { min-height: 4.05em; margin-top: 6px; font-size: clamp(21px, 2vw, 26px); line-height: 1.35; letter-spacing: -.015em; }
+.tones { display: flex; width: fit-content; margin-top: 18px; padding: 3px; border: 1px solid var(--pane-line); border-radius: 10px; font-size: 15px; }
+.tones button { min-height: 38px; padding: 0 14px; border-radius: 7px; color: var(--muted); }
+.tones [aria-pressed=true] { background: var(--amber); color: var(--charcoal); }
+.aside { width: 90%; margin: 28px 0 0 auto; padding-left: 32px; font-size: 14px; color: var(--muted); }
+
+.quick { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(32px, 6vw, 80px); align-items: center; padding-block: var(--gap); }
+.quick p, .provider p { color: var(--muted); }
+.quick b { color: var(--ink); }
+
+.window h2 { margin-bottom: 28px; }
+.window img { border: 1px solid var(--line); border-radius: 8px; }
+.window dl { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px 32px; margin-top: 24px; font-size: 15px; }
+.window dd, .also dd { color: var(--muted); }
+
+.provider { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(32px, 6vw, 80px); align-items: end; padding-block: var(--gap); }
+table { width: 100%; border-collapse: collapse; text-align: left; }
+th, td { padding: 15px 16px 15px 0; border-bottom: 1px solid var(--line); vertical-align: baseline; }
+thead th { padding-top: 0; font-size: 15px; font-weight: 400; color: var(--muted); }
+tbody th { white-space: nowrap; }
+
+.dark { background: var(--band); color: #FAFAFA; }
+.privacy { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 40px clamp(32px, 6vw, 80px); align-items: start; padding-block: var(--gap); }
+.privacy h2 { grid-column: 1 / -1; }
+.privacy dl div { display: grid; grid-template-columns: 9.5em minmax(0, 1fr); gap: 20px; padding-block: 18px; border-top: 1px solid #3F3F46; }
+.privacy dd, figcaption { color: #B4B4BD; }
+figcaption { margin-top: 16px; font-size: 15px; }
+figcaption b { color: #FAFAFA; }
+
+.also { padding-block: var(--gap); }
+.also dl { columns: 3; column-gap: clamp(32px, 5vw, 72px); margin-top: 32px; }
+.also dl div { break-inside: avoid; padding-bottom: 24px; }
+
+footer { padding-block: var(--gap) 32px; }
+footer ul { margin-top: 28px; }
+footer li { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 5fr) minmax(0, 3fr); gap: 4px 24px; align-items: baseline; padding-block: 18px; border-top: 1px solid var(--line); }
+footer li b { font-size: clamp(24px, 2.6vw, 34px); line-height: 1.15; letter-spacing: -.03em; }
+footer li span, .links { color: var(--muted); }
+footer li a { padding-block: 10px; font-weight: 600; }
+footer li div { display: flex; flex-wrap: wrap; gap: 0 24px; }
+.links { display: flex; flex-wrap: wrap; gap: 4px 28px; padding-top: 24px; border-top: 1px solid var(--line); font-size: 15px; }
+.links > * { padding-block: 10px; }
+.links span { margin-right: auto; }
+
+:lang(ja) :is(h1, h2, b, p), :lang(zh) :is(h1, h2, b, p), .say:lang(ja) { letter-spacing: 0; }
+:lang(ja) :is(h1, h2) { word-break: auto-phrase; }
+
+@media (max-width: 900px) {
+  .hero, .quick, .provider, .privacy { grid-template-columns: minmax(0, 1fr); }
+  .quick > div { order: -1; }
+  .window dl { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .also dl { columns: 2; }
+}
+@media (max-width: 600px) {
+  .extra { display: none; }
+  .source { width: 94%; padding: 24px 22px 80px; border-radius: 20px; }
+  .target { width: 96%; padding: 12px 22px 18px; border-radius: 20px; box-shadow: 0 0 0 9px var(--field); }
+  .langs { gap: 0 16px; }
+  .say { min-height: 6.75em; }
+  .aside { width: 96%; padding-left: 22px; }
+  .window dl, .privacy dl div, footer li { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  .window dl { gap: 16px; }
+  .also dl { columns: 1; }
+  .links span { flex-basis: 100%; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

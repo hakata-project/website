@@ -1,0 +1,30 @@
+{
+  "en": {
+    "formal": "The train was late, so we missed the beginning. Could you tell us what happened?",
+    "informal": "The train was late, so we missed the start. Can you fill us in?"
+  },
+  "fr": {
+    "formal": "Le train avait du retard, alors nous avons manqué le début. Pourriez-vous nous dire ce qui s’est passé\u00a0?",
+    "informal": "Le train avait du retard, alors on a raté le début. Tu peux nous dire ce qui s’est passé\u00a0?"
+  },
+  "de": {
+    "formal": "Der Zug hatte Verspätung, deshalb haben wir den Anfang verpasst. Könnten Sie uns sagen, was passiert ist?",
+    "informal": "Der Zug hatte Verspätung, deshalb haben wir den Anfang verpasst. Kannst du uns sagen, was passiert ist?"
+  },
+  "es": {
+    "formal": "El tren llegó tarde, así que nos perdimos el principio. ¿Podría decirnos qué pasó?",
+    "informal": "El tren llegó tarde, así que nos perdimos el principio. ¿Nos cuentas qué pasó?"
+  },
+  "ja": {
+    "formal": "電車が遅れて、最初の部分を見逃してしまいました。何があったのか教えていただけますか。",
+    "informal": "電車が遅れて、最初のほうを見逃しちゃった。何があったか教えてくれる？"
+  },
+  "ru": {
+    "formal": "Поезд опоздал, и мы пропустили начало. Не могли бы вы рассказать, что произошло?",
+    "informal": "Поезд опоздал, и мы пропустили начало. Расскажешь, что произошло?"
+  },
+  "zh-CN": {
+    "formal": "火车晚点了，我们错过了开头。能否请您告诉我们发生了什么？",
+    "informal": "火车晚点了，我们没赶上开头。能跟我们说说怎么回事吗？"
+  }
+}

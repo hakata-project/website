@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <script>
+    {
+      const folders = {"en":"","de":"de/","es":"es/","fr":"fr/","ja":"ja/","ru":"ru/","zh":"zh-cn/"};
+      const saved = localStorage.getItem("language");
+      const wanted = (saved ? [saved] : navigator.languages).map(code => code.slice(0, 2));
+      const folder = folders[wanted.find(code => code in folders)];
+      if (folder) location.replace(folder + location.hash);
+    }
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Hakata: desktop translator for your own API key</title>
+  <meta name="description" content="Free, open-source desktop translator for Windows, macOS and Linux. Connect an OpenAI-compatible API with your own key, pick the language and tone, and translate.">
+  <link rel="canonical" href="https://gethakata.com/">
+  <link rel="alternate" hreflang="en" href="https://gethakata.com/">
+  <link rel="alternate" hreflang="de" href="https://gethakata.com/de/">
+  <link rel="alternate" hreflang="es" href="https://gethakata.com/es/">
+  <link rel="alternate" hreflang="fr" href="https://gethakata.com/fr/">
+  <link rel="alternate" hreflang="ja" href="https://gethakata.com/ja/">
+  <link rel="alternate" hreflang="ru" href="https://gethakata.com/ru/">
+  <link rel="alternate" hreflang="zh-CN" href="https://gethakata.com/zh-cn/">
+  <link rel="alternate" hreflang="x-default" href="https://gethakata.com/">
+  <meta name="theme-color" content="#F1F1F3" data-scheme="light" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0C0C0E" data-scheme="dark" media="(prefers-color-scheme: dark)">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Hakata">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="Hakata: desktop translator for your own API key">
+  <meta property="og:description" content="A free, open-source translator for Windows, macOS and Linux that works with your own API key.">
+  <meta property="og:url" content="https://gethakata.com/">
+  <meta property="og:image" content="https://gethakata.com/site/shots/en/preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="A translator for your desktop">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Hakata",
+    "description": "A free, open-source translator for Windows, macOS and Linux that works with your own API key.",
+    "inLanguage": "en",
+    "url": "https://gethakata.com/",
+    "image": "https://gethakata.com/site/shots/en/preview.png",
+    "screenshot": "https://gethakata.com/site/shots/en/main-light.webp",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Windows 10 or newer, macOS 15 or newer, Linux",
+    "downloadUrl": "https://github.com/hakata-project/hakata/releases/latest",
+    "license": "https://www.gnu.org/licenses/agpl-3.0.html",
+    "sameAs": "https://github.com/hakata-project/hakata",
+    "author": { "@type": "Person", "name": "regularentropy", "url": "https://github.com/regularentropy" },
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
+  <link rel="icon" href="site/icon.svg" type="image/svg+xml">
+  <link rel="preload" href="site/inter-regular.woff" as="font" type="font/woff" crossorigin>
+  <link rel="preload" href="site/inter-semibold.woff" as="font" type="font/woff" crossorigin>
+  <script>document.documentElement.dataset.theme = localStorage.getItem("theme") ?? "";</script>
+  <link rel="stylesheet" href="site/site.css">
+</head>
+<body>
+  <header class="field">
+    <nav class="wrap">
+      <a class="name" href="#top" id="top"><img src="site/icon.svg" alt="" width="30" height="30">Hakata</a>
+      <a class="extra" href="#privacy">Privacy</a>
+      <a class="extra" href="#download">Download</a>
+      <a href="https://github.com/hakata-project/hakata">GitHub</a>
+      <details id="languages">
+        <summary aria-label="Language">EN</summary>
+        <div>
+          <a href="./" lang="en" aria-current="page">English</a>
+          <a href="de/" lang="de">Deutsch</a>
+          <a href="es/" lang="es">Español</a>
+          <a href="fr/" lang="fr">Français</a>
+          <a href="ja/" lang="ja">日本語</a>
+          <a href="ru/" lang="ru">Русский</a>
+          <a href="zh-cn/" lang="zh-CN">简体中文</a>
+        </div>
+      </details>
+      <button type="button" id="theme" aria-label="Dark theme">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg>
+      </button>
+    </nav>
+
+    <div class="wrap hero">
+      <div class="intro">
+        <h1>A translator for your desktop</h1>
+        <p>Paste a text, choose the language and the tone, and get the translation. Hakata works through your own API key, with the language model you choose.</p>
+        <p class="get">
+          <a class="btn" id="get" href="#download" data-windows="Download for Windows" data-linux="Download for Linux">Download</a>
+          <span>Free and open source</span>
+        </p>
+      </div>
+
+      <section class="panes" aria-label="Example translation">
+        <div class="source">
+          <p>The train was late, so we missed the beginning. Could you tell us what happened?</p>
+        </div>
+        <div class="target">
+          <div class="langs" id="langs" role="group" aria-label="Translate into">
+            <button type="button" data-lang="fr" data-formal="Le train avait du retard, alors nous avons manqué le début. Pourriez-vous nous dire ce qui s’est passé ?" data-informal="Le train avait du retard, alors on a raté le début. Tu peux nous dire ce qui s’est passé ?">French</button>
+            <button type="button" data-lang="de" data-formal="Der Zug hatte Verspätung, deshalb haben wir den Anfang verpasst. Könnten Sie uns sagen, was passiert ist?" data-informal="Der Zug hatte Verspätung, deshalb haben wir den Anfang verpasst. Kannst du uns sagen, was passiert ist?">German</button>
+            <button type="button" data-lang="es" data-formal="El tren llegó tarde, así que nos perdimos el principio. ¿Podría decirnos qué pasó?" data-informal="El tren llegó tarde, así que nos perdimos el principio. ¿Nos cuentas qué pasó?">Spanish</button>
+            <button type="button" data-lang="ja" data-formal="電車が遅れて、最初の部分を見逃してしまいました。何があったのか教えていただけますか。" data-informal="電車が遅れて、最初のほうを見逃しちゃった。何があったか教えてくれる？">Japanese</button>
+            <button type="button" data-lang="ru" data-formal="Поезд опоздал, и мы пропустили начало. Не могли бы вы рассказать, что произошло?" data-informal="Поезд опоздал, и мы пропустили начало. Расскажешь, что произошло?">Russian</button>
+          </div>
+          <p class="say" id="say" lang="fr">Le train avait du retard, alors nous avons manqué le début. Pourriez-vous nous dire ce qui s’est passé ?</p>
+          <div class="tones" id="tones" role="group" aria-label="Formality">
+            <button type="button" data-tone="formal">Formal</button>
+            <button type="button" data-tone="informal">Informal</button>
+          </div>
+        </div>
+        <p class="aside">This example is prewritten. In the app the translation comes from your model.</p>
+      </section>
+    </div>
+  </header>
+
+  <main>
+    <section class="wrap quick">
+      <picture>
+        <source data-scheme="dark" media="(prefers-color-scheme: dark)" srcset="site/shots/en/quick-dark.webp">
+        <img src="site/shots/en/quick-light.webp" width="1200" height="538" alt="The Quick Translate window: a German sentence, its English translation, and the buttons Translate, Copy, Open in Hakata and Paste to app">
+      </picture>
+      <div>
+        <h2>Press Ctrl+C twice to translate</h2>
+        <p>Select a sentence in a browser, a chat or a document and copy it twice. The translation opens in a small window on top of what you were reading. Correct it there, copy it, or send it back with <b>Paste to app</b>.</p>
+        <p>If you prefer a single shortcut, use Ctrl+Alt+T. In the current release both work only on Windows.</p>
+      </div>
+    </section>
+
+    <section class="wrap window">
+      <h2>Translate longer texts in the main window</h2>
+      <picture>
+        <source data-scheme="dark" media="(prefers-color-scheme: dark)" srcset="site/shots/en/main-dark.webp">
+        <img src="site/shots/en/main-light.webp" width="2320" height="1440" loading="lazy" alt="The Hakata window with an English sentence translated into French">
+      </picture>
+      <dl>
+        <div><dt>Left</dt><dd>Your past translations, what each one cost, and the total.</dd></div>
+        <div><dt>Top</dt><dd>How it should sound: formal or casual, literal or free, who is speaking and to whom.</dd></div>
+        <div><dt>Source</dt><dd>Your text. For a single word you can look up other translations.</dd></div>
+        <div><dt>Translation</dt><dd>The result, with alternative versions below it. Green marks the differences.</dd></div>
+      </dl>
+    </section>
+
+    <section class="wrap provider">
+      <div>
+        <h2>Connect the model you want</h2>
+        <p>You get an API key from a provider and pay them for what you translate. Hakata is tested with Opper and OpenRouter. Other servers with an OpenAI-compatible API can be added too, but they are untested.</p>
+        <p>Quick Translate and each quality level, Basic, Standard and Best, can have a model of their own. Use a cheap one for chats and a stronger one for a contract.</p>
+      </div>
+      <table>
+        <thead><tr><th scope="col">Provider</th><th scope="col">Base URL</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Opper</th><td><code>https://api.opper.ai<wbr>/v3/compat</code></td></tr>
+          <tr><th scope="row">OpenRouter</th><td><code>https://openrouter.ai<wbr>/api/v1</code></td></tr>
+          <tr><th scope="row">Local server</th><td>Its address on your machine. Untested.</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="dark" id="privacy">
+      <div class="wrap privacy">
+        <h2>Where your text goes</h2>
+        <dl>
+          <div><dt>To your provider</dt><dd>What you translate, with the options and context you set. What you dictate or listen to goes there too. Language detection and transliteration may use the provider you set for Basic quality, even when you translate with another.</dd></div>
+          <div><dt>To GitHub</dt><dd>A check for a new version at launch and, after an update, a request for its release notes. You can turn both off.</dd></div>
+          <div><dt>Stays on disk</dt><dd>History, saved API keys and cached audio, all encrypted. On Linux, set a password too: without one, the encryption key sits in the same folder.</dd></div>
+          <div><dt>Not covered</dt><dd>A program running under your account while the computer is unlocked can still read all of this.</dd></div>
+        </dl>
+        <figure>
+          <img src="site/shots/en/secret-dark.webp" width="1200" height="656" loading="lazy" alt="Quick Translate has paused because the text may contain a GitHub token">
+          <figcaption>Copied an access key along with the text? Hakata pauses and asks. <b>Translate safely</b> sends a placeholder and puts the key back into the result. It looks for common kinds of keys and can miss others. The key shown here is made up.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="wrap also">
+      <h2>The smaller things</h2>
+      <dl>
+        <div><dt>385 languages and variants</dt><dd>That is the length of the list. How good each one is depends on the model.</dd></div>
+        <div><dt>Glossary</dt><dd>Tell the model how to translate your names and terms, for each language pair.</dd></div>
+        <div><dt>Presets</dt><dd>One tone for work email, another for friends. Switch with Ctrl+1 to Ctrl+9.</dd></div>
+        <div><dt>Back-translation</dt><dd>Turn the result back into the original language and see what shifted.</dd></div>
+        <div><dt>Long texts</dt><dd>Translated in parts. The model sees the end of the previous part with each new one.</dd></div>
+        <div><dt>Transliteration</dt><dd>Japanese, Arabic, Russian and other scripts spelled out in Latin letters.</dd></div>
+        <div><dt>Voice</dt><dd>Dictate a text or listen to its translation, if your provider has speech models.</dd></div>
+        <div><dt>Profiles</dt><dd>Keep work and home apart, each with its own history, settings and keys.</dd></div>
+        <div><dt>Interface languages</dt><dd>English, German, Spanish, French, Japanese, Russian and Chinese.</dd></div>
+      </dl>
+    </section>
+  </main>
+
+  <footer class="field" id="download">
+    <div class="wrap">
+      <h2>Download</h2>
+      <ul>
+        <li><b>Windows</b><span>10 or newer.</span><a href="https://github.com/hakata-project/hakata/releases/latest/download/Hakata-win-Setup.exe">Hakata-win-Setup.exe</a></li>
+        <li><b>Linux</b><span>64-bit x86.</span><a href="https://github.com/hakata-project/hakata/releases/latest/download/Hakata.AppImage">Hakata.AppImage</a></li>
+        <li><b>macOS</b><span>15 or newer. The first time, you may need to allow the app in System Settings → Privacy &amp; Security.</span><div><a href="https://github.com/hakata-project/hakata/releases/latest/download/Hakata-osx-arm64-Setup.pkg">Apple Silicon</a><a href="https://github.com/hakata-project/hakata/releases/latest/download/Hakata-osx-x64-Setup.pkg">Intel</a></div></li>
+      </ul>
+      <p class="links">
+        <span>© 2026 <a href="https://github.com/regularentropy">regularentropy</a></span>
+        <a href="https://github.com/hakata-project/hakata/releases">Portable version and checksums</a>
+        <a href="https://github.com/hakata-project/hakata/issues">Report a problem</a>
+        <a href="https://github.com/hakata-project/hakata/blob/dev/LICENSE">License</a>
+      </p>
+    </div>
+  </footer>
+
+  <script src="site/site.js"></script>
+</body>
+</html>
