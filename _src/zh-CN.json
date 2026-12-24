@@ -32,12 +32,12 @@
   "translation": "译文",
   "translationText": "翻译结果，下面是其他译法。不同之处用绿色标出。",
   "providerTitle": "连接你想用的模型",
-  "providerText": "你从提供商那里获取 API 密钥，并按翻译用量向其付费。Hakata 已在 Opper 和 OpenRouter 上测试过。也可以添加其他兼容 OpenAI API 的服务器，但未经测试。",
+  "providerText": "你从提供商那里获取 API 密钥，并按翻译用量向其付费。Hakata 已在 Opper、OpenRouter 和 Ollama 上测试过。也可以添加其他兼容 OpenAI API 的服务器，但未经测试。",
   "providerModels": "快速翻译和每个质量级别（基础、标准、最佳）都可以使用各自的模型。聊天用便宜的，合同用更强的。",
   "provider": "提供商",
   "baseUrl": "基础 URL",
   "local": "本地服务器",
-  "localText": "它在你电脑上的地址。未经测试。",
+  "localText": "它在你电脑上的地址。已用 Ollama 测试，其他本地服务器未经测试。",
   "privacyTitle": "你的文本会发送到哪里",
   "toProvider": "发送给提供商",
   "toProviderText": "你翻译的内容，以及你设置的选项和上下文。你口述或收听的内容也会发送过去。即使你用另一家提供商翻译，语言检测和音译也可能使用你为“基础”质量设置的提供商。",
@@ -66,5 +66,6 @@
   "macText": "15 或更高版本。首次启动时，可能需要在“系统设置”→“隐私与安全性”中允许运行。",
   "portable": "便携版和校验和",
   "report": "报告问题",
-  "license": "许可证"
+  "license": "许可证",
+  "analytics": "本网站使用 Cloudflare Web Analytics 统计访问量，不使用 Cookie。"
 }

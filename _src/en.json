@@ -32,12 +32,12 @@
   "translation": "Translation",
   "translationText": "The result, with alternative versions below it. Green marks the differences.",
   "providerTitle": "Connect the model you want",
-  "providerText": "You get an API key from a provider and pay them for what you translate. Hakata is tested with Opper and OpenRouter. Other servers with an OpenAI-compatible API can be added too, but they are untested.",
+  "providerText": "Hakata is tested with Opper, OpenRouter and Ollama. Other servers with an OpenAI-compatible API can be added too, but they are untested.",
   "providerModels": "Quick Translate and each quality level, Basic, Standard and Best, can have a model of their own. Use a cheap one for chats and a stronger one for a contract.",
   "provider": "Provider",
   "baseUrl": "Base URL",
   "local": "Local server",
-  "localText": "Its address on your machine. Untested.",
+  "localText": "Its address on your machine. Tested with Ollama, other local servers are untested.",
   "privacyTitle": "Where your text goes",
   "toProvider": "To your provider",
   "toProviderText": "What you translate, with the options and context you set. What you dictate or listen to goes there too. Language detection and transliteration may use the provider you set for Basic quality, even when you translate with another.",
@@ -66,5 +66,6 @@
   "macText": "15 or newer. The first time, you may need to allow the app in System Settings → Privacy &amp; Security.",
   "portable": "Portable version and checksums",
   "report": "Report a problem",
-  "license": "License"
+  "license": "License",
+  "analytics": "This website counts visits with Cloudflare Web Analytics, without cookies."
 }

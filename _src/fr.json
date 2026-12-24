@@ -32,12 +32,12 @@
   "translation": "Traduction",
   "translationText": "Le résultat et, dessous, d’autres versions. Les différences sont en vert.",
   "providerTitle": "Connectez le modèle que vous voulez",
-  "providerText": "Vous obtenez une clé API auprès d’un fournisseur et vous le payez pour ce que vous traduisez. Hakata est testé avec Opper et OpenRouter. On peut aussi ajouter d’autres serveurs dotés d’une API compatible OpenAI, mais ils ne sont pas testés.",
+  "providerText": "Vous obtenez une clé API auprès d’un fournisseur et vous le payez pour ce que vous traduisez. Hakata est testé avec Opper, OpenRouter et Ollama. On peut aussi ajouter d’autres serveurs dotés d’une API compatible OpenAI, mais ils ne sont pas testés.",
   "providerModels": "La traduction rapide et chaque niveau de qualité (Basique, Standard et Optimal) peuvent avoir leur propre modèle. Un modèle bon marché pour les discussions, un plus puissant pour un contrat.",
   "provider": "Fournisseur",
   "baseUrl": "URL de base",
   "local": "Serveur local",
-  "localText": "Son adresse sur votre machine. Non testé.",
+  "localText": "Son adresse sur votre machine. Testé avec Ollama ; les autres serveurs locaux ne sont pas testés.",
   "privacyTitle": "Où va votre texte",
   "toProvider": "Chez votre fournisseur",
   "toProviderText": "Ce que vous traduisez, avec les options et le contexte indiqués. Ce que vous dictez ou écoutez y va aussi. La détection de la langue et la translittération peuvent passer par le fournisseur choisi pour la qualité Basique, même si vous traduisez avec un autre.",
@@ -66,5 +66,6 @@
   "macText": "15 ou version ultérieure. Au premier lancement, il faudra peut-être autoriser l’application dans Réglages Système → Confidentialité et sécurité.",
   "portable": "Version portable et sommes de contrôle",
   "report": "Signaler un problème",
-  "license": "Licence"
+  "license": "Licence",
+  "analytics": "Ce site compte les visites avec Cloudflare Web Analytics, sans cookies."
 }

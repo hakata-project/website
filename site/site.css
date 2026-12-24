@@ -118,6 +118,7 @@ footer li div { display: flex; flex-wrap: wrap; gap: 0 24px; }
 .links { display: flex; flex-wrap: wrap; gap: 4px 28px; padding-top: 24px; border-top: 1px solid var(--line); font-size: 15px; }
 .links > * { padding-block: 10px; }
 .links span { margin-right: auto; }
+.analytics { color: var(--muted); font-size: 15px; padding-top: 8px; }
 
 :lang(ja) :is(h1, h2, b, p), :lang(zh) :is(h1, h2, b, p), .say:lang(ja) { letter-spacing: 0; }
 :lang(ja) :is(h1, h2) { word-break: auto-phrase; }
