@@ -20,7 +20,7 @@
   "quickAlt": "La fenêtre Traduction rapide\u00a0: une phrase en allemand, sa traduction en français et les boutons Traduire, Copier, Ouvrir dans Hakata et Coller dans l’app",
   "quickTitle": "Appuyez deux fois sur Ctrl+C pour traduire",
   "quickText": "Sélectionnez une phrase dans un navigateur, une discussion ou un document et copiez-la deux fois de suite. La traduction s’ouvre dans une petite fenêtre, par-dessus ce que vous lisiez. Vous pouvez l’y corriger, la copier ou la renvoyer avec <b>Coller dans l’app</b>.",
-  "quickShortcut": "Si vous préférez un seul raccourci, utilisez Ctrl+Alt+T. Dans la version actuelle, les deux ne fonctionnent que sous Windows.",
+  "quickShortcut": "Si vous préférez un seul raccourci, utilisez Ctrl+Alt+T (Ctrl+Option+T sur Mac, où l’on copie avec Cmd+C). Les deux fonctionnent sous Windows, macOS, Linux avec X11 et KDE Plasma. GNOME 49 et 50 nécessitent l’extension fournie avec Hakata.",
   "mainTitle": "Traduisez les textes plus longs dans la fenêtre principale",
   "mainAlt": "La fenêtre de Hakata avec une phrase en anglais traduite en français",
   "left": "À gauche",

@@ -20,7 +20,7 @@
   "quickAlt": "快速翻译窗口：一句德语、它的中文译文，以及“翻译”“复制”“在 Hakata 中打开”“粘贴到应用”按钮",
   "quickTitle": "连按两次 Ctrl+C 即可翻译",
   "quickText": "在浏览器、聊天窗口或文档中选中一句话，连续复制两次。译文会显示在一个小窗口里，浮在你正在看的内容上方。你可以直接修改、复制，或点击<b>粘贴到应用</b>把它送回原来的程序。",
-  "quickShortcut": "如果更喜欢只按一次快捷键，可以用 Ctrl+Alt+T。在当前版本中，这两种方式都只支持 Windows。",
+  "quickShortcut": "如果更喜欢只按一次快捷键，可以用 Ctrl+Alt+T（Mac 上为 Ctrl+Option+T，复制用 Cmd+C）。这两种方式支持 Windows、macOS、使用 X11 的 Linux 和 KDE Plasma。GNOME 49 和 50 需要安装 Hakata 自带的扩展。",
   "mainTitle": "在主窗口中翻译较长的文本",
   "mainAlt": "Hakata 窗口，一句英语已翻译成中文",
   "left": "左侧",

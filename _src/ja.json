@@ -20,7 +20,7 @@
   "quickAlt": "クイック翻訳のウィンドウ。ドイツ語の文とその日本語訳、「翻訳」「コピー」「Hakata で開く」「アプリへ貼付」のボタン",
   "quickTitle": "Ctrl+C を 2 回押して翻訳",
   "quickText": "ブラウザーやチャット、文書の文を選択し、続けて 2 回コピーします。読んでいた画面の上に小さなウィンドウが開き、訳文が表示されます。その場で直したり、コピーしたり、<b>アプリへ貼付</b>で元のアプリに送ったりできます。",
-  "quickShortcut": "1 回の操作で済ませたい場合は Ctrl+Alt+T を使えます。現在のリリースでは、どちらも Windows でのみ動作します。",
+  "quickShortcut": "1 回の操作で済ませたい場合は Ctrl+Alt+T を使えます（Mac では Ctrl+Option+T、コピーは Cmd+C です）。どちらも Windows、macOS、X11 の Linux、KDE Plasma で動作します。GNOME 49 と 50 では、Hakata に同梱の拡張機能が必要です。",
   "mainTitle": "長い文章はメインウィンドウで翻訳",
   "mainAlt": "英語の文を日本語に翻訳した Hakata のウィンドウ",
   "left": "左側",

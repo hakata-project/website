@@ -20,7 +20,7 @@
   "quickAlt": "The Quick Translate window: a German sentence, its English translation, and the buttons Translate, Copy, Open in Hakata and Paste to app",
   "quickTitle": "Press Ctrl+C twice to translate",
   "quickText": "Select a sentence in a browser, a chat or a document and copy it twice. The translation opens in a small window on top of what you were reading. Correct it there, copy it, or send it back with <b>Paste to app</b>.",
-  "quickShortcut": "If you prefer a single shortcut, use Ctrl+Alt+T. In the current release both work only on Windows.",
+  "quickShortcut": "If you prefer a single shortcut, use Ctrl+Alt+T (Ctrl+Option+T on a Mac, where you copy with Cmd+C). Both work on Windows, macOS, Linux with X11 and KDE Plasma. GNOME 49 and 50 need the extension included with Hakata.",
   "mainTitle": "Translate longer texts in the main window",
   "mainAlt": "The Hakata window with an English sentence translated into French",
   "left": "Left",
