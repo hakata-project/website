@@ -32,12 +32,12 @@
   "translation": "Übersetzung",
   "translationText": "Das Ergebnis und darunter weitere Fassungen. Unterschiede sind grün markiert.",
   "providerTitle": "Das Modell Ihrer Wahl verbinden",
-  "providerText": "Sie holen sich einen API-Schlüssel bei einem Anbieter und bezahlen ihn für das, was Sie übersetzen. Getestet ist Hakata mit Opper und OpenRouter. Andere Server mit OpenAI-kompatibler API lassen sich ebenfalls hinzufügen, sind aber nicht getestet.",
+  "providerText": "Sie holen sich einen API-Schlüssel bei einem Anbieter und bezahlen ihn für das, was Sie übersetzen. Getestet ist Hakata mit Opper, OpenRouter und Ollama. Andere Server mit OpenAI-kompatibler API lassen sich ebenfalls hinzufügen, sind aber nicht getestet.",
   "providerModels": "Die Schnellübersetzung und jede Qualitätsstufe (Basis, Standard, Beste) können ein eigenes Modell haben. Ein günstiges für Chats, ein stärkeres für einen Vertrag.",
   "provider": "Anbieter",
   "baseUrl": "Basis-URL",
   "local": "Lokaler Server",
-  "localText": "Seine Adresse auf Ihrem Rechner. Nicht getestet.",
+  "localText": "Seine Adresse auf Ihrem Rechner. Mit Ollama getestet, andere lokale Server sind nicht getestet.",
   "privacyTitle": "Wohin Ihr Text geht",
   "toProvider": "An Ihren Anbieter",
   "toProviderText": "Was Sie übersetzen, samt Optionen und Kontext. Auch was Sie diktieren oder sich vorlesen lassen, geht dorthin. Die Erkennung der Sprache und die Transliteration können über den Anbieter laufen, den Sie für die Qualität „Basis“ eingestellt haben, selbst wenn Sie mit einem anderen übersetzen.",
@@ -66,5 +66,6 @@
   "macText": "15 oder neuer. Beim ersten Start müssen Sie die App eventuell unter Systemeinstellungen → Datenschutz &amp; Sicherheit erlauben.",
   "portable": "Portable Version und Prüfsummen",
   "report": "Problem melden",
-  "license": "Lizenz"
+  "license": "Lizenz",
+  "analytics": "Diese Website zählt Besuche mit Cloudflare Web Analytics, ohne Cookies."
 }
