@@ -19,6 +19,28 @@ for (const button of toneButtons)
   button.addEventListener("click", () => { tone = button; showTranslation(); });
 showTranslation();
 
+// The screenshots are too small to read on a narrow screen: a tap shows one large, opened at the tapped spot.
+const viewer = byId("viewer");
+const shot = document.createElement("img");
+viewer.append(shot);
+
+for (const button of document.querySelectorAll(".zoom"))
+  button.addEventListener("click", event => {
+    const picture = button.querySelector("img");
+    const box = picture.getBoundingClientRect();
+    // a key press has no position, it opens the middle
+    const x = event.detail ? (event.clientX - box.left) / box.width : 0.5;
+    const y = event.detail ? (event.clientY - box.top) / box.height : 0.5;
+    shot.src = picture.currentSrc || picture.src;
+    shot.alt = picture.alt;
+    shot.width = picture.getAttribute("width");
+    shot.height = picture.getAttribute("height");
+    shot.style.setProperty("--pixels", picture.getAttribute("width"));
+    viewer.showModal();
+    viewer.scrollTo(x * shot.offsetWidth - viewer.clientWidth / 2, y * shot.offsetHeight - viewer.clientHeight / 2);
+  });
+viewer.addEventListener("click", () => viewer.close());
+
 // Point the main button at the visitor's system. Phones and Macs keep the link to the list.
 const agent = navigator.userAgent;
 const release = "https://github.com/hakata-project/hakata/releases/latest/download/";
@@ -29,6 +51,7 @@ const system =
 if (system) {
   byId("get").textContent = byId("get").dataset[system.label];
   byId("get").href = release + system.file;
+  document.querySelector(`.download a[href="${release + system.file}"]`).classList.add("primary");
 }
 
 // The page follows the system theme until the visitor picks one.
@@ -54,6 +77,12 @@ showTheme();
 // Close the language list on a click outside it.
 document.addEventListener("click", event => {
   if (!byId("languages").contains(event.target)) byId("languages").open = false;
+});
+
+byId("languages").addEventListener("keydown", event => {
+  if (event.key !== "Escape" || !byId("languages").open) return;
+  byId("languages").open = false;
+  byId("languages").querySelector("summary").focus();
 });
 
 // A language picked in the menu wins over the browser's one.

@@ -20,9 +20,13 @@ const read = name => fs.readFileSync(path.join(__dirname, name), "utf8");
 const template = read("template.html");
 const example = JSON.parse(read("example.json"));
 
+function languageName(language, pageLanguage) {
+  const name = new Intl.DisplayNames(pageLanguage, { type: "language" }).of(language);
+  return name[0].toLocaleUpperCase(pageLanguage) + name.slice(1);
+}
+
 function exampleButton(target, pageLanguage) {
-  const name = new Intl.DisplayNames(pageLanguage, { type: "language" }).of(target);
-  const label = name[0].toLocaleUpperCase(pageLanguage) + name.slice(1);
+  const label = languageName(target, pageLanguage);
   const { formal, informal } = example[target];
   return `<button type="button" data-lang="${target}" data-formal="${formal}" data-informal="${informal}">${label}</button>`;
 }
@@ -57,13 +61,19 @@ function buildPage({ code, folder, locale }) {
     url: site + folder,
     redirect: folder ? "" : redirect,
     short: code.slice(0, 2).toUpperCase(),
-    also: also.map(([name, text]) => `<div><dt>${name}</dt><dd>${text}</dd></div>`).join("\n        "),
+    also: also.map(group => `<div>
+          <h3>${group.title}</h3>
+          <ul>${group.items.map(item => `<li>${item}</li>`).join("")}</ul>
+        </div>`).join("\n        "),
     alternates: languages.map(l => `<link rel="alternate" hreflang="${l.code}" href="${site}${l.folder}">`).join("\n  "),
     languageLinks: languages.map(l =>
       `<a href="${root}${l.folder || (root ? "" : "./")}" lang="${l.code}"${l.code === code ? ' aria-current="page"' : ""}>${l.name}</a>`).join("\n          "),
     quickSize: pictureSize(code, "quick-light"),
     mainSize: pictureSize(code, "main-light"),
     secretSize: pictureSize(code, "secret-dark"),
+    wordsSize: pictureSize(code, "words-light"),
+    contextSize: pictureSize(code, "context-light"),
+    sourceLanguage: languageName(code.slice(0, 2), code),
     exampleSource: example[code].formal,
     exampleButtons: targets.map(target => exampleButton(target, code)).join("\n            "),
     exampleLanguage: targets[0],

@@ -62,12 +62,17 @@
   <link rel="stylesheet" href="site/site.css">
 </head>
 <body>
-  <header class="field">
+  <header>
     <nav class="wrap">
       <a class="name" href="#top" id="top"><img src="site/icon.svg" alt="" width="30" height="30">Hakata</a>
-      <a class="extra" href="#privacy">Privacy</a>
-      <a class="extra" href="#download">Download</a>
-      <a href="https://github.com/hakata-project/hakata">GitHub</a>
+      <div class="sections">
+        <a href="#features">Features</a>
+        <a href="#models">Models</a>
+        <a href="#privacy">Privacy</a>
+        <a href="#security">Security</a>
+      </div>
+      <a href="#download">Download</a>
+      <a class="extra external" href="https://github.com/hakata-project/hakata">GitHub</a>
       <details id="languages">
         <summary aria-label="Language">EN</summary>
         <div>
@@ -91,12 +96,18 @@
         <p>Paste a text, choose the language and the tone, and get the translation. Hakata works through your own API key, with the language model you choose.</p>
         <p class="get">
           <a class="btn" id="get" href="#download" data-windows="Download for Windows" data-linux="Download for Linux">Download</a>
-          <span>Free and open source</span>
+          <span>Free and open source<br><a href="#download">Windows · macOS · Linux</a><br><a href="#models">Needs an API key or a local model</a></span>
         </p>
+        <ul class="highlights">
+          <li><a href="#features">Checks your text for access keys before sending</a></li>
+          <li><a href="#words">Shows another word right inside the translation</a></li>
+          <li><a href="#popup">Opens on Ctrl+C pressed twice</a></li>
+        </ul>
       </div>
 
       <section class="panes" aria-label="Example translation">
         <div class="source">
+          <p class="from">English</p>
           <p>The train was late, so we missed the beginning. Could you tell us what happened?</p>
         </div>
         <div class="target">
@@ -118,98 +129,157 @@
     </div>
   </header>
 
-  <main>
-    <section class="wrap quick">
-      <picture>
-        <source data-scheme="dark" media="(prefers-color-scheme: dark)" srcset="site/shots/en/quick-dark.webp">
-        <img src="site/shots/en/quick-light.webp" width="1200" height="538" alt="The Quick Translate window: a German sentence, its English translation, and the buttons Translate, Copy, Open in Hakata and Paste to app">
-      </picture>
+  <main class="wrap tiles">
+    <section class="tile keys split" id="features">
+      <div>
+        <h2>A key in your text? Hakata asks first</h2>
+        <p>Before sending, the app looks for API keys, tokens and private keys. <b>Translate safely</b> sends the model a placeholder and puts the key back into the result, if the model keeps the placeholder. It knows common kinds of keys and can miss others. The key shown is made up.</p>
+        <p>The check is on by default, in the main window and in Quick Translate, with a Standard and a Strict level. What you send with Translate safely or Translate anyway is not saved to history.</p>
+      </div>
+      <button type="button" class="zoom">
+        <img src="site/shots/en/secret-dark.webp" width="1200" height="656" loading="lazy" alt="Quick Translate has paused because the text may contain a GitHub token">
+      </button>
+    </section>
+
+    <section class="tile half" id="words">
+      <h2>Try another word inside the translation</h2>
+      <p>Select a word or a phrase and press Ctrl+I (Cmd+I on a Mac). Point at an option and the translation shows how it fits; click to keep it. Options come with explanations, and you can add one to the glossary from the same card.</p>
+      <p>The main window can also underline such words in short translations. This is off until you turn it on, because each translation then takes one more request.</p>
+      <button type="button" class="zoom">
+        <picture>
+          <source data-scheme="dark" media="(prefers-color-scheme: dark)" srcset="site/shots/en/words-dark.webp">
+          <img src="site/shots/en/words-light.webp" width="1200" height="1060" loading="lazy" alt="The quick translate window with a card for the word “quick”: three options with explanations">
+        </picture>
+      </button>
+    </section>
+
+    <section class="tile half" id="context">
+      <h2>Show the conversation, and your reply fits it</h2>
+      <p>Select a chat, an email or a page and press Ctrl+Alt+J (Ctrl+Option+J on a Mac). Quick Translate takes it into account: the meaning of words, gender, tone. Your reply is translated into the language of the conversation.</p>
+      <p>The context stays while the window is open and goes to your provider with each phrase. On Wayland, set the shortcut in Settings first.</p>
+      <button type="button" class="zoom">
+        <picture>
+          <source data-scheme="dark" media="(prefers-color-scheme: dark)" srcset="site/shots/en/context-dark.webp">
+          <img src="site/shots/en/context-light.webp" width="1200" height="1060" loading="lazy" alt="The quick translate window with a message as context and the reply translated into its language">
+        </picture>
+      </button>
+    </section>
+
+    <section class="tile split" id="popup">
       <div>
         <h2>Press Ctrl+C twice to translate</h2>
         <p>Select a sentence in a browser, a chat or a document and copy it twice. The translation opens in a small window on top of what you were reading. Correct it there, copy it, or send it back with <b>Paste to app</b>.</p>
-        <p>If you prefer a single shortcut, use Ctrl+Alt+T (Ctrl+Option+T on a Mac, where you copy with Cmd+C). Both work on Windows, macOS, Linux with X11 and KDE Plasma. GNOME 49 and 50 need the extension included with Hakata.</p>
+        <p>If you prefer a single shortcut, use Ctrl+Alt+T (Ctrl+Option+T on a Mac, where you copy with Cmd+C). It works on Wayland too: in KDE Plasma, and in GNOME 49 and 50 with the included extension.</p>
       </div>
+      <button type="button" class="zoom">
+        <picture>
+          <source data-scheme="dark" media="(prefers-color-scheme: dark)" srcset="site/shots/en/quick-dark.webp">
+          <img src="site/shots/en/quick-light.webp" width="1200" height="538" alt="The Quick Translate window: a German sentence, its English translation, and the buttons Translate, Copy, Open in Hakata and Paste to app">
+        </picture>
+      </button>
     </section>
 
-    <section class="wrap window">
-      <h2>Translate longer texts in the main window</h2>
-      <picture>
-        <source data-scheme="dark" media="(prefers-color-scheme: dark)" srcset="site/shots/en/main-dark.webp">
-        <img src="site/shots/en/main-light.webp" width="2320" height="1440" loading="lazy" alt="The Hakata window with an English sentence translated into French">
-      </picture>
-      <dl>
-        <div><dt>Left</dt><dd>Your past translations, what each one cost, and the total.</dd></div>
-        <div><dt>Top</dt><dd>How it should sound: formal or casual, literal or free, who is speaking and to whom.</dd></div>
-        <div><dt>Source</dt><dd>Your text. For a single word you can look up other translations.</dd></div>
-        <div><dt>Translation</dt><dd>The result, with alternative versions below it. Green marks the differences.</dd></div>
-      </dl>
-    </section>
-
-    <section class="wrap provider">
-      <div>
-        <h2>Connect the model you want</h2>
-        <p>Hakata is tested with Opper, OpenRouter, Ollama and LM Studio. Other servers with an OpenAI-compatible API can be added too, but they are untested.</p>
-        <p>Quick Translate and each quality level, Basic, Standard and Best, can have a model of their own. Use a cheap one for chats and a stronger one for a contract.</p>
+    <section class="tile provider" id="models">
+      <div class="split">
+        <h2>A model for each job</h2>
+        <div>
+          <p>You get an API key from a provider and pay them for what you translate. A model on your own computer needs no key, and there is nobody to pay.</p>
+          <p>Quick Translate, the word card, voice and each quality level can have their own provider and model. When a model’s price is known, you see what each translation cost.</p>
+        </div>
       </div>
+      <p>Hakata is tested with these providers:</p>
       <table>
-        <thead><tr><th scope="col">Provider</th><th scope="col">Base URL</th></tr></thead>
+        <thead><tr><th scope="col">Provider</th><th scope="col">Base URL</th><th scope="col">Model</th></tr></thead>
         <tbody>
-          <tr><th scope="row">Opper</th><td><code>https://api.opper.ai<wbr>/v3/compat</code></td></tr>
-          <tr><th scope="row">OpenRouter</th><td><code>https://openrouter.ai<wbr>/api/v1</code></td></tr>
-          <tr><th scope="row">Local server</th><td>Its address on your machine. Tested with Ollama and LM Studio, other local servers are untested.</td></tr>
+          <tr><th scope="row">OpenAI</th><td><code>https://api.openai.com<wbr>/v1</code></td><td><code>gpt-5.4-mini</code></td></tr>
+          <tr><th scope="row">OpenRouter</th><td><code>https://openrouter.ai<wbr>/api/v1</code></td><td><code>google/<wbr>gemini-3.8-flash</code></td></tr>
+          <tr><th scope="row">Gemini</th><td><code>https://generativelanguage<wbr>.googleapis.com<wbr>/v1beta/openai</code></td><td><code>gemini-4-helium</code></td></tr>
+          <tr><th scope="row">DeepSeek</th><td><code>https://api.deepseek.com<wbr>/v1</code></td><td><code>deepseek-flash</code></td></tr>
+          <tr><th scope="row">Ollama</th><td><code>http://localhost<wbr>:11434/v1</code></td><td><code>translategemma:4b</code></td></tr>
+          <tr><th scope="row">LM Studio</th><td><code>http://localhost<wbr>:1234/v1</code></td><td><code>google/<wbr>gemma-4-e4b</code></td></tr>
         </tbody>
       </table>
+      <p>On first launch a setup wizard helps you connect one. Any other server with an OpenAI-compatible API can be added by its address, but Hakata is not tested with those.</p>
     </section>
 
-    <section class="dark" id="privacy">
-      <div class="wrap privacy">
-        <h2>Where your text goes</h2>
-        <dl>
-          <div><dt>To your provider</dt><dd>What you translate, with the options and context you set. What you dictate or listen to goes there too. Language detection and transliteration may use the provider you set for Basic quality, even when you translate with another.</dd></div>
-          <div><dt>To GitHub</dt><dd>A check for a new version at launch and, after an update, a request for its release notes. You can turn both off.</dd></div>
-          <div><dt>Stays on disk</dt><dd>History, saved API keys and cached audio, all encrypted. On Linux, set a password too: without one, the encryption key sits in the same folder.</dd></div>
-          <div><dt>Not covered</dt><dd>A program running under your account while the computer is unlocked can still read all of this.</dd></div>
-        </dl>
-        <figure>
-          <img src="site/shots/en/secret-dark.webp" width="1200" height="656" loading="lazy" alt="Quick Translate has paused because the text may contain a GitHub token">
-          <figcaption>Copied an access key along with the text? Hakata pauses and asks. <b>Translate safely</b> sends a placeholder and puts the key back into the result. It looks for common kinds of keys and can miss others. The key shown here is made up.</figcaption>
-        </figure>
+    <section class="tile privacy" id="privacy">
+      <h2>Where your text goes</h2>
+      <dl class="facts">
+        <div><dt>To your provider</dt><dd>What you translate, with the options and context you set. What you dictate or listen to goes there too. Language detection and transliteration may use the provider you set for Basic quality, even when you translate with another.</dd></div>
+        <div><dt>With local models</dt><dd>If all the models you set run on your own computer, your text stays on it.</dd></div>
+        <div><dt>No Hakata server</dt><dd>Requests go straight to your provider. There is no Hakata account to create.</dd></div>
+      </dl>
+    </section>
+
+    <section class="tile window">
+      <div class="split">
+        <h2>Refine the translation in the main window</h2>
+        <p>Other versions of the whole text with the differences marked, editing by hand and a back-translation. History with search, tone, style and presets. Long texts are translated in parts, and you can drop a text file in.</p>
+      </div>
+      <button type="button" class="zoom">
+        <picture>
+          <source data-scheme="dark" media="(prefers-color-scheme: dark)" srcset="site/shots/en/main-dark.webp">
+          <img src="site/shots/en/main-light.webp" width="2320" height="1440" loading="lazy" alt="The Hakata window with an English sentence translated into French">
+        </picture>
+      </button>
+    </section>
+
+    <section class="tile also">
+      <h2>What else it does</h2>
+      <div class="groups">
+        <div>
+          <h3>Translation settings</h3>
+          <ul><li>Tone, complexity, style, speaker and addressee gender</li><li>Presets</li><li>Glossary</li><li>Language rules</li></ul>
+        </div>
+        <div>
+          <h3>Languages and voice</h3>
+          <ul><li>385 languages and variants</li><li>Transliteration</li><li>Voice, if your provider has speech models</li><li>Interface in seven languages</li></ul>
+        </div>
+        <div>
+          <h3>The app</h3>
+          <ul><li>History with search and favorites</li><li>Separate profiles</li><li>Paste without a window (off by default)</li><li>Lives in the tray (Linux needs one)</li></ul>
+        </div>
       </div>
     </section>
 
-    <section class="wrap also">
-      <h2>The smaller things</h2>
-      <dl>
-        <div><dt>385 languages and variants</dt><dd>That is the length of the list. How good each one is depends on the model.</dd></div>
-        <div><dt>Glossary</dt><dd>Tell the model how to translate your names and terms, for each language pair.</dd></div>
-        <div><dt>Presets</dt><dd>One tone for work email, another for friends. Switch with Ctrl+1 to Ctrl+9.</dd></div>
-        <div><dt>Back-translation</dt><dd>Turn the result back into the original language and see what shifted.</dd></div>
-        <div><dt>Long texts</dt><dd>Translated in parts. The model sees the end of the previous part with each new one.</dd></div>
-        <div><dt>Transliteration</dt><dd>Japanese, Arabic, Russian and other scripts spelled out in Latin letters.</dd></div>
-        <div><dt>Voice</dt><dd>Dictate a text or listen to its translation, if your provider has speech models.</dd></div>
-        <div><dt>Profiles</dt><dd>Keep work and home apart, each with its own history, settings and keys.</dd></div>
-        <div><dt>Interface languages</dt><dd>English, German, Spanish, French, Japanese, Russian and Chinese.</dd></div>
+    <section class="tile security" id="security">
+      <h2>Security</h2>
+      <dl class="facts">
+        <div><dt>API keys</dt><dd>Sent only over HTTPS, and never to an address on your computer or local network. Redirects are not followed.</dd></div>
+        <div><dt>Stays on disk</dt><dd>History, saved API keys and cached audio, all encrypted. On Linux, set a password too: without one, the encryption key sits in the same folder.</dd></div>
+        <div><dt>Logs</dt><dd>The normal log does not record the texts you translate. At the Maximum level, requests and answers are written unencrypted, even with a password. API keys are cut out of both.</dd></div>
+        <div><dt>Update checks</dt><dd>At launch Hakata asks GitHub for a new version and, after an update, for its release notes. These requests carry none of your text, and you can turn both off.</dd></div>
+        <div><dt>Not covered</dt><dd>A program running under your account while the computer is unlocked can still read all of this.</dd></div>
+        <div><dt>Open source</dt><dd>The code is on GitHub under the AGPL-3.0 license, so what this page says can be checked.</dd></div>
       </dl>
+    </section>
+
+    <section class="download" id="download">
+      <h2>Download</h2>
+      <ul>
+        <li><b>Windows</b><span>10 or newer. 64-bit x86.</span><a href="https://github.com/hakata-project/hakata/releases/latest/download/Hakata-win-Setup.exe">Hakata-win-Setup.exe</a></li>
+        <li><b>Linux</b><span>64-bit x86. The Quick Translate shortcuts work on X11 and KDE Plasma. GNOME 49 and 50 need the extension included with Hakata.</span><a href="https://github.com/hakata-project/hakata/releases/latest/download/Hakata.AppImage">Hakata.AppImage</a></li>
+        <li><b>macOS</b><span>15 or newer. The first time, you may need to allow the app in System Settings → Privacy &amp; Security.</span><div><a href="https://github.com/hakata-project/hakata/releases/latest/download/Hakata-osx-arm64-Setup.pkg">Apple Silicon</a><a href="https://github.com/hakata-project/hakata/releases/latest/download/Hakata-osx-x64-Setup.pkg">Intel</a></div></li>
+      </ul>
+      <p><a href="https://github.com/hakata-project/hakata/releases">Portable version and checksums</a></p>
     </section>
   </main>
 
-  <footer class="field" id="download">
+  <footer>
     <div class="wrap">
-      <h2>Download</h2>
-      <ul>
-        <li><b>Windows</b><span>10 or newer.</span><a href="https://github.com/hakata-project/hakata/releases/latest/download/Hakata-win-Setup.exe">Hakata-win-Setup.exe</a></li>
-        <li><b>Linux</b><span>64-bit x86.</span><a href="https://github.com/hakata-project/hakata/releases/latest/download/Hakata.AppImage">Hakata.AppImage</a></li>
-        <li><b>macOS</b><span>15 or newer. The first time, you may need to allow the app in System Settings → Privacy &amp; Security.</span><div><a href="https://github.com/hakata-project/hakata/releases/latest/download/Hakata-osx-arm64-Setup.pkg">Apple Silicon</a><a href="https://github.com/hakata-project/hakata/releases/latest/download/Hakata-osx-x64-Setup.pkg">Intel</a></div></li>
-      </ul>
       <p class="links">
         <span>© 2026 <a href="https://github.com/regularentropy">regularentropy</a></span>
-        <a href="https://github.com/hakata-project/hakata/releases">Portable version and checksums</a>
+        <a href="https://github.com/hakata-project/hakata">GitHub</a>
         <a href="https://github.com/hakata-project/hakata/issues">Report a problem</a>
         <a href="https://github.com/hakata-project/hakata/blob/dev/LICENSE">License</a>
       </p>
       <p class="analytics">This website counts visits with Cloudflare Web Analytics, without cookies.</p>
     </div>
   </footer>
+
+  <dialog id="viewer">
+    <button type="button" aria-label="Close">×</button>
+  </dialog>
 
   <script src="site/site.js"></script>
   <!-- Cloudflare Web Analytics, works without cookies -->

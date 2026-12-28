@@ -48,12 +48,17 @@
   <link rel="stylesheet" href="{{root}}site/site.css">
 </head>
 <body>
-  <header class="field">
+  <header>
     <nav class="wrap">
       <a class="name" href="#top" id="top"><img src="{{root}}site/icon.svg" alt="" width="30" height="30">Hakata</a>
-      <a class="extra" href="#privacy">{{navPrivacy}}</a>
-      <a class="extra" href="#download">{{download}}</a>
-      <a href="https://github.com/hakata-project/hakata">GitHub</a>
+      <div class="sections">
+        <a href="#features">{{navFeatures}}</a>
+        <a href="#models">{{navModels}}</a>
+        <a href="#privacy">{{navPrivacy}}</a>
+        <a href="#security">{{navSecurity}}</a>
+      </div>
+      <a href="#download">{{download}}</a>
+      <a class="extra external" href="https://github.com/hakata-project/hakata">GitHub</a>
       <details id="languages">
         <summary aria-label="{{language}}">{{short}}</summary>
         <div>
@@ -71,12 +76,18 @@
         <p>{{lead}}</p>
         <p class="get">
           <a class="btn" id="get" href="#download" data-windows="{{downloadWindows}}" data-linux="{{downloadLinux}}">{{download}}</a>
-          <span>{{free}}</span>
+          <span>{{free}}<br><a href="#download">Windows · macOS · Linux</a><br><a href="#models">{{needs}}</a></span>
         </p>
+        <ul class="highlights">
+          <li><a href="#features">{{highlightKeys}}</a></li>
+          <li><a href="#words">{{highlightWords}}</a></li>
+          <li><a href="#popup">{{highlightPopup}}</a></li>
+        </ul>
       </div>
 
       <section class="panes" aria-label="{{exampleLabel}}">
         <div class="source">
+          <p class="from">{{sourceLanguage}}</p>
           <p>{{exampleSource}}</p>
         </div>
         <div class="target">
@@ -94,90 +105,146 @@
     </div>
   </header>
 
-  <main>
-    <section class="wrap quick">
-      <picture>
-        <source data-scheme="dark" media="(prefers-color-scheme: dark)" srcset="{{root}}site/shots/{{code}}/quick-dark.webp">
-        <img src="{{root}}site/shots/{{code}}/quick-light.webp" {{quickSize}} alt="{{quickAlt}}">
-      </picture>
+  <main class="wrap tiles">
+    <section class="tile keys split" id="features">
+      <div>
+        <h2>{{keysTitle}}</h2>
+        <p>{{secretText}}</p>
+        <p>{{secretsText}}</p>
+      </div>
+      <button type="button" class="zoom">
+        <img src="{{root}}site/shots/{{code}}/secret-dark.webp" {{secretSize}} loading="lazy" alt="{{secretAlt}}">
+      </button>
+    </section>
+
+    <section class="tile half" id="words">
+      <h2>{{wordsTitle}}</h2>
+      <p>{{wordsText}}</p>
+      <p>{{wordsAuto}}</p>
+      <button type="button" class="zoom">
+        <picture>
+          <source data-scheme="dark" media="(prefers-color-scheme: dark)" srcset="{{root}}site/shots/{{code}}/words-dark.webp">
+          <img src="{{root}}site/shots/{{code}}/words-light.webp" {{wordsSize}} loading="lazy" alt="{{wordsAlt}}">
+        </picture>
+      </button>
+    </section>
+
+    <section class="tile half" id="context">
+      <h2>{{contextTitle}}</h2>
+      <p>{{contextText}}</p>
+      <p>{{contextNote}}</p>
+      <button type="button" class="zoom">
+        <picture>
+          <source data-scheme="dark" media="(prefers-color-scheme: dark)" srcset="{{root}}site/shots/{{code}}/context-dark.webp">
+          <img src="{{root}}site/shots/{{code}}/context-light.webp" {{contextSize}} loading="lazy" alt="{{contextAlt}}">
+        </picture>
+      </button>
+    </section>
+
+    <section class="tile split" id="popup">
       <div>
         <h2>{{quickTitle}}</h2>
         <p>{{quickText}}</p>
         <p>{{quickShortcut}}</p>
       </div>
+      <button type="button" class="zoom">
+        <picture>
+          <source data-scheme="dark" media="(prefers-color-scheme: dark)" srcset="{{root}}site/shots/{{code}}/quick-dark.webp">
+          <img src="{{root}}site/shots/{{code}}/quick-light.webp" {{quickSize}} alt="{{quickAlt}}">
+        </picture>
+      </button>
     </section>
 
-    <section class="wrap window">
-      <h2>{{mainTitle}}</h2>
-      <picture>
-        <source data-scheme="dark" media="(prefers-color-scheme: dark)" srcset="{{root}}site/shots/{{code}}/main-dark.webp">
-        <img src="{{root}}site/shots/{{code}}/main-light.webp" {{mainSize}} loading="lazy" alt="{{mainAlt}}">
-      </picture>
-      <dl>
-        <div><dt>{{left}}</dt><dd>{{leftText}}</dd></div>
-        <div><dt>{{top}}</dt><dd>{{topText}}</dd></div>
-        <div><dt>{{source}}</dt><dd>{{sourceText}}</dd></div>
-        <div><dt>{{translation}}</dt><dd>{{translationText}}</dd></div>
-      </dl>
-    </section>
-
-    <section class="wrap provider">
-      <div>
+    <section class="tile provider" id="models">
+      <div class="split">
         <h2>{{providerTitle}}</h2>
-        <p>{{providerText}}</p>
-        <p>{{providerModels}}</p>
+        <div>
+          <p>{{providerText}}</p>
+          <p>{{providerModels}}</p>
+        </div>
       </div>
+      <p>{{providerTested}}</p>
       <table>
-        <thead><tr><th scope="col">{{provider}}</th><th scope="col">{{baseUrl}}</th></tr></thead>
+        <thead><tr><th scope="col">{{provider}}</th><th scope="col">{{baseUrl}}</th><th scope="col">{{model}}</th></tr></thead>
         <tbody>
-          <tr><th scope="row">Opper</th><td><code>https://api.opper.ai<wbr>/v3/compat</code></td></tr>
-          <tr><th scope="row">OpenRouter</th><td><code>https://openrouter.ai<wbr>/api/v1</code></td></tr>
-          <tr><th scope="row">{{local}}</th><td>{{localText}}</td></tr>
+          <tr><th scope="row">OpenAI</th><td><code>https://api.openai.com<wbr>/v1</code></td><td><code>gpt-5.4-mini</code></td></tr>
+          <tr><th scope="row">OpenRouter</th><td><code>https://openrouter.ai<wbr>/api/v1</code></td><td><code>google/<wbr>gemini-3.8-flash</code></td></tr>
+          <tr><th scope="row">Gemini</th><td><code>https://generativelanguage<wbr>.googleapis.com<wbr>/v1beta/openai</code></td><td><code>gemini-4-helium</code></td></tr>
+          <tr><th scope="row">DeepSeek</th><td><code>https://api.deepseek.com<wbr>/v1</code></td><td><code>deepseek-flash</code></td></tr>
+          <tr><th scope="row">Ollama</th><td><code>http://localhost<wbr>:11434/v1</code></td><td><code>translategemma:4b</code></td></tr>
+          <tr><th scope="row">LM Studio</th><td><code>http://localhost<wbr>:1234/v1</code></td><td><code>google/<wbr>gemma-4-e4b</code></td></tr>
         </tbody>
       </table>
+      <p>{{providerOther}}</p>
     </section>
 
-    <section class="dark" id="privacy">
-      <div class="wrap privacy">
-        <h2>{{privacyTitle}}</h2>
-        <dl>
-          <div><dt>{{toProvider}}</dt><dd>{{toProviderText}}</dd></div>
-          <div><dt>{{toGitHub}}</dt><dd>{{toGitHubText}}</dd></div>
-          <div><dt>{{onDisk}}</dt><dd>{{onDiskText}}</dd></div>
-          <div><dt>{{notCovered}}</dt><dd>{{notCoveredText}}</dd></div>
-        </dl>
-        <figure>
-          <img src="{{root}}site/shots/{{code}}/secret-dark.webp" {{secretSize}} loading="lazy" alt="{{secretAlt}}">
-          <figcaption>{{secretText}}</figcaption>
-        </figure>
+    <section class="tile privacy" id="privacy">
+      <h2>{{privacyTitle}}</h2>
+      <dl class="facts">
+        <div><dt>{{toProvider}}</dt><dd>{{toProviderText}}</dd></div>
+        <div><dt>{{local}}</dt><dd>{{localText}}</dd></div>
+        <div><dt>{{noServer}}</dt><dd>{{noServerText}}</dd></div>
+      </dl>
+    </section>
+
+    <section class="tile window">
+      <div class="split">
+        <h2>{{mainTitle}}</h2>
+        <p>{{mainText}}</p>
+      </div>
+      <button type="button" class="zoom">
+        <picture>
+          <source data-scheme="dark" media="(prefers-color-scheme: dark)" srcset="{{root}}site/shots/{{code}}/main-dark.webp">
+          <img src="{{root}}site/shots/{{code}}/main-light.webp" {{mainSize}} loading="lazy" alt="{{mainAlt}}">
+        </picture>
+      </button>
+    </section>
+
+    <section class="tile also">
+      <h2>{{alsoTitle}}</h2>
+      <div class="groups">
+        {{also}}
       </div>
     </section>
 
-    <section class="wrap also">
-      <h2>{{alsoTitle}}</h2>
-      <dl>
-        {{also}}
+    <section class="tile security" id="security">
+      <h2>{{securityTitle}}</h2>
+      <dl class="facts">
+        <div><dt>{{apiKeys}}</dt><dd>{{apiKeysText}}</dd></div>
+        <div><dt>{{onDisk}}</dt><dd>{{onDiskText}}</dd></div>
+        <div><dt>{{logs}}</dt><dd>{{logsText}}</dd></div>
+        <div><dt>{{updates}}</dt><dd>{{updatesText}}</dd></div>
+        <div><dt>{{notCovered}}</dt><dd>{{notCoveredText}}</dd></div>
+        <div><dt>{{openSource}}</dt><dd>{{openSourceText}}</dd></div>
       </dl>
     </section>
-  </main>
 
-  <footer class="field" id="download">
-    <div class="wrap">
+    <section class="download" id="download">
       <h2>{{download}}</h2>
       <ul>
         <li><b>Windows</b><span>{{windowsText}}</span><a href="https://github.com/hakata-project/hakata/releases/latest/download/Hakata-win-Setup.exe">Hakata-win-Setup.exe</a></li>
         <li><b>Linux</b><span>{{linuxText}}</span><a href="https://github.com/hakata-project/hakata/releases/latest/download/Hakata.AppImage">Hakata.AppImage</a></li>
         <li><b>macOS</b><span>{{macText}}</span><div><a href="https://github.com/hakata-project/hakata/releases/latest/download/Hakata-osx-arm64-Setup.pkg">Apple Silicon</a><a href="https://github.com/hakata-project/hakata/releases/latest/download/Hakata-osx-x64-Setup.pkg">Intel</a></div></li>
       </ul>
+      <p><a href="https://github.com/hakata-project/hakata/releases">{{portable}}</a></p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
       <p class="links">
         <span>© 2026 <a href="https://github.com/regularentropy">regularentropy</a></span>
-        <a href="https://github.com/hakata-project/hakata/releases">{{portable}}</a>
+        <a href="https://github.com/hakata-project/hakata">GitHub</a>
         <a href="https://github.com/hakata-project/hakata/issues">{{report}}</a>
         <a href="https://github.com/hakata-project/hakata/blob/dev/LICENSE">{{license}}</a>
       </p>
       <p class="analytics">{{analytics}}</p>
     </div>
   </footer>
+
+  <dialog id="viewer">
+    <button type="button" aria-label="{{close}}">×</button>
+  </dialog>
 
   <script src="{{root}}site/site.js"></script>
   <!-- Cloudflare Web Analytics, works without cookies -->

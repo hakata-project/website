@@ -54,12 +54,17 @@
   <link rel="stylesheet" href="../site/site.css">
 </head>
 <body>
-  <header class="field">
+  <header>
     <nav class="wrap">
       <a class="name" href="#top" id="top"><img src="../site/icon.svg" alt="" width="30" height="30">Hakata</a>
-      <a class="extra" href="#privacy">Datenschutz</a>
-      <a class="extra" href="#download">Download</a>
-      <a href="https://github.com/hakata-project/hakata">GitHub</a>
+      <div class="sections">
+        <a href="#features">Funktionen</a>
+        <a href="#models">Modelle</a>
+        <a href="#privacy">Datenschutz</a>
+        <a href="#security">Sicherheit</a>
+      </div>
+      <a href="#download">Download</a>
+      <a class="extra external" href="https://github.com/hakata-project/hakata">GitHub</a>
       <details id="languages">
         <summary aria-label="Sprache">DE</summary>
         <div>
@@ -83,12 +88,18 @@
         <p>Text einfügen, Sprache und Ton wählen, Übersetzung lesen. Hakata arbeitet mit Ihrem eigenen API-Schlüssel und dem Sprachmodell, das Sie auswählen.</p>
         <p class="get">
           <a class="btn" id="get" href="#download" data-windows="Für Windows herunterladen" data-linux="Für Linux herunterladen">Download</a>
-          <span>Kostenlos und Open Source</span>
+          <span>Kostenlos und Open Source<br><a href="#download">Windows · macOS · Linux</a><br><a href="#models">Benötigt einen API-Schlüssel oder ein lokales Modell</a></span>
         </p>
+        <ul class="highlights">
+          <li><a href="#features">Sucht vor dem Senden nach Zugangsschlüsseln</a></li>
+          <li><a href="#words">Zeigt ein anderes Wort direkt in der Übersetzung</a></li>
+          <li><a href="#popup">Öffnet sich mit zweimal Ctrl+C</a></li>
+        </ul>
       </div>
 
       <section class="panes" aria-label="Beispielübersetzung">
         <div class="source">
+          <p class="from">Deutsch</p>
           <p>Der Zug hatte Verspätung, deshalb haben wir den Anfang verpasst. Könnten Sie uns sagen, was passiert ist?</p>
         </div>
         <div class="target">
@@ -110,98 +121,157 @@
     </div>
   </header>
 
-  <main>
-    <section class="wrap quick">
-      <picture>
-        <source data-scheme="dark" media="(prefers-color-scheme: dark)" srcset="../site/shots/de/quick-dark.webp">
-        <img src="../site/shots/de/quick-light.webp" width="1200" height="538" alt="Das Fenster Schnellübersetzung: ein englischer Satz, seine deutsche Übersetzung und die Schaltflächen Übersetzen, Kopieren, In Hakata öffnen und In App einfügen">
-      </picture>
+  <main class="wrap tiles">
+    <section class="tile keys split" id="features">
+      <div>
+        <h2>Ein Schlüssel im Text? Hakata fragt zuerst</h2>
+        <p>Vor dem Senden sucht die App nach API-Schlüsseln, Tokens und privaten Schlüsseln. <b>Sicher übersetzen</b> schickt dem Modell einen Platzhalter und setzt den Schlüssel wieder ins Ergebnis ein, wenn das Modell den Platzhalter behält. Sie kennt gängige Arten von Schlüsseln und kann andere übersehen. Der gezeigte Schlüssel ist erfunden.</p>
+        <p>Die Prüfung ist im Hauptfenster und in der Schnellübersetzung von Haus aus eingeschaltet, mit den Stufen Standard und Streng. Was Sie mit „Sicher übersetzen“ oder „Trotzdem übersetzen“ senden, kommt nicht in den Verlauf.</p>
+      </div>
+      <button type="button" class="zoom">
+        <img src="../site/shots/de/secret-dark.webp" width="1200" height="678" loading="lazy" alt="Die Schnellübersetzung ist angehalten, weil der Text ein GitHub-Token enthalten könnte">
+      </button>
+    </section>
+
+    <section class="tile half" id="words">
+      <h2>Probieren Sie ein anderes Wort direkt in der Übersetzung</h2>
+      <p>Markieren Sie ein Wort oder eine Wendung und drücken Sie Ctrl+I (auf dem Mac Cmd+I). Zeigen Sie auf eine Möglichkeit, und die Übersetzung zeigt, wie sie passt; ein Klick übernimmt sie. Die Möglichkeiten haben Erklärungen, und Sie können eine aus derselben Karte ins Glossar übernehmen.</p>
+      <p>Das Hauptfenster kann solche Wörter in kurzen Übersetzungen auch selbst unterstreichen. Das ist aus, bis Sie es einschalten, denn jede Übersetzung braucht dann eine Anfrage mehr.</p>
+      <button type="button" class="zoom">
+        <picture>
+          <source data-scheme="dark" media="(prefers-color-scheme: dark)" srcset="../site/shots/de/words-dark.webp">
+          <img src="../site/shots/de/words-light.webp" width="1200" height="1060" loading="lazy" alt="Das Schnellübersetzungsfenster mit einer Karte zum Wort „quick“: drei Möglichkeiten mit Erklärungen">
+        </picture>
+      </button>
+    </section>
+
+    <section class="tile half" id="context">
+      <h2>Zeigen Sie den Chat, und Ihre Antwort passt dazu</h2>
+      <p>Markieren Sie einen Chat, eine E-Mail oder eine Seite und drücken Sie Ctrl+Alt+J (auf dem Mac Ctrl+Option+J). Die Schnellübersetzung berücksichtigt den Text: Wortbedeutungen, Geschlecht, Ton. Ihre Antwort wird in die Sprache des Gesprächs übersetzt.</p>
+      <p>Der Kontext bleibt, solange das Fenster offen ist, und geht mit jedem Satz an Ihren Anbieter. Unter Wayland legen Sie zuerst in den Einstellungen die Tastenkombination fest.</p>
+      <button type="button" class="zoom">
+        <picture>
+          <source data-scheme="dark" media="(prefers-color-scheme: dark)" srcset="../site/shots/de/context-dark.webp">
+          <img src="../site/shots/de/context-light.webp" width="1200" height="1060" loading="lazy" alt="Das Schnellübersetzungsfenster mit einer Nachricht als Kontext und der in ihre Sprache übersetzten Antwort">
+        </picture>
+      </button>
+    </section>
+
+    <section class="tile split" id="popup">
       <div>
         <h2>Zum Übersetzen zweimal Strg+C drücken</h2>
         <p>Markieren Sie einen Satz im Browser, im Chat oder in einem Dokument und kopieren Sie ihn zweimal hintereinander. Die Übersetzung öffnet sich in einem kleinen Fenster über dem Text, den Sie gerade lesen. Dort können Sie sie korrigieren, kopieren oder mit <b>In App einfügen</b> zurückschicken.</p>
-        <p>Wenn Ihnen eine einzige Tastenkombination lieber ist, drücken Sie Strg+Alt+T (auf dem Mac Ctrl+Option+T; kopiert wird dort mit Cmd+C). Beides funktioniert unter Windows, macOS, Linux mit X11 und KDE Plasma. GNOME 49 und 50 benötigen die in Hakata enthaltene Erweiterung.</p>
+        <p>Wenn Ihnen eine einzige Tastenkombination lieber ist, drücken Sie Strg+Alt+T (auf dem Mac Ctrl+Option+T; kopiert wird dort mit Cmd+C). Das geht auch unter Wayland: in KDE Plasma und in GNOME 49 und 50 mit der mitgelieferten Erweiterung.</p>
       </div>
+      <button type="button" class="zoom">
+        <picture>
+          <source data-scheme="dark" media="(prefers-color-scheme: dark)" srcset="../site/shots/de/quick-dark.webp">
+          <img src="../site/shots/de/quick-light.webp" width="1200" height="538" alt="Das Fenster Schnellübersetzung: ein englischer Satz, seine deutsche Übersetzung und die Schaltflächen Übersetzen, Kopieren, In Hakata öffnen und In App einfügen">
+        </picture>
+      </button>
     </section>
 
-    <section class="wrap window">
-      <h2>Längere Texte im Hauptfenster übersetzen</h2>
-      <picture>
-        <source data-scheme="dark" media="(prefers-color-scheme: dark)" srcset="../site/shots/de/main-dark.webp">
-        <img src="../site/shots/de/main-light.webp" width="2320" height="1440" loading="lazy" alt="Das Hakata-Fenster mit einem englischen Satz und seiner deutschen Übersetzung">
-      </picture>
-      <dl>
-        <div><dt>Links</dt><dd>Ihre bisherigen Übersetzungen, was jede gekostet hat und die Summe.</dd></div>
-        <div><dt>Oben</dt><dd>Wie der Text klingen soll: formell oder locker, wörtlich oder frei, wer spricht und mit wem.</dd></div>
-        <div><dt>Quelle</dt><dd>Ihr Text. Zu einzelnen Wörtern können Sie andere Übersetzungen nachschlagen.</dd></div>
-        <div><dt>Übersetzung</dt><dd>Das Ergebnis und darunter weitere Fassungen. Unterschiede sind grün markiert.</dd></div>
-      </dl>
-    </section>
-
-    <section class="wrap provider">
-      <div>
-        <h2>Das Modell Ihrer Wahl verbinden</h2>
-        <p>Sie holen sich einen API-Schlüssel bei einem Anbieter und bezahlen ihn für das, was Sie übersetzen. Getestet ist Hakata mit Opper, OpenRouter, Ollama und LM Studio. Andere Server mit OpenAI-kompatibler API lassen sich ebenfalls hinzufügen, sind aber nicht getestet.</p>
-        <p>Die Schnellübersetzung und jede Qualitätsstufe (Basis, Standard, Beste) können ein eigenes Modell haben. Ein günstiges für Chats, ein stärkeres für einen Vertrag.</p>
+    <section class="tile provider" id="models">
+      <div class="split">
+        <h2>Ein Modell für jede Aufgabe</h2>
+        <div>
+          <p>Sie holen sich einen API-Schlüssel bei einem Anbieter und bezahlen ihn für das, was Sie übersetzen. Ein Modell auf Ihrem eigenen Rechner braucht keinen Schlüssel, und Sie bezahlen niemanden.</p>
+          <p>Die Schnellübersetzung, die Wortkarte, die Sprachfunktionen und jede Qualitätsstufe können einen eigenen Anbieter und ein eigenes Modell haben. Ist der Preis eines Modells bekannt, sehen Sie, was jede Übersetzung gekostet hat.</p>
+        </div>
       </div>
+      <p>Getestet ist Hakata mit diesen Anbietern:</p>
       <table>
-        <thead><tr><th scope="col">Anbieter</th><th scope="col">Basis-URL</th></tr></thead>
+        <thead><tr><th scope="col">Anbieter</th><th scope="col">Basis-URL</th><th scope="col">Modell</th></tr></thead>
         <tbody>
-          <tr><th scope="row">Opper</th><td><code>https://api.opper.ai<wbr>/v3/compat</code></td></tr>
-          <tr><th scope="row">OpenRouter</th><td><code>https://openrouter.ai<wbr>/api/v1</code></td></tr>
-          <tr><th scope="row">Lokaler Server</th><td>Seine Adresse auf Ihrem Rechner. Mit Ollama und LM Studio getestet, andere lokale Server sind nicht getestet.</td></tr>
+          <tr><th scope="row">OpenAI</th><td><code>https://api.openai.com<wbr>/v1</code></td><td><code>gpt-5.4-mini</code></td></tr>
+          <tr><th scope="row">OpenRouter</th><td><code>https://openrouter.ai<wbr>/api/v1</code></td><td><code>google/<wbr>gemini-3.8-flash</code></td></tr>
+          <tr><th scope="row">Gemini</th><td><code>https://generativelanguage<wbr>.googleapis.com<wbr>/v1beta/openai</code></td><td><code>gemini-4-helium</code></td></tr>
+          <tr><th scope="row">DeepSeek</th><td><code>https://api.deepseek.com<wbr>/v1</code></td><td><code>deepseek-flash</code></td></tr>
+          <tr><th scope="row">Ollama</th><td><code>http://localhost<wbr>:11434/v1</code></td><td><code>translategemma:4b</code></td></tr>
+          <tr><th scope="row">LM Studio</th><td><code>http://localhost<wbr>:1234/v1</code></td><td><code>google/<wbr>gemma-4-e4b</code></td></tr>
         </tbody>
       </table>
+      <p>Beim ersten Start hilft ein Assistent, einen Anbieter zu verbinden. Jeden anderen Server mit OpenAI-kompatibler API können Sie über seine Adresse hinzufügen. Mit solchen ist Hakata aber nicht getestet.</p>
     </section>
 
-    <section class="dark" id="privacy">
-      <div class="wrap privacy">
-        <h2>Wohin Ihr Text geht</h2>
-        <dl>
-          <div><dt>An Ihren Anbieter</dt><dd>Was Sie übersetzen, samt Optionen und Kontext. Auch was Sie diktieren oder sich vorlesen lassen, geht dorthin. Die Erkennung der Sprache und die Transliteration können über den Anbieter laufen, den Sie für die Qualität „Basis“ eingestellt haben, selbst wenn Sie mit einem anderen übersetzen.</dd></div>
-          <div><dt>An GitHub</dt><dd>Beim Start die Suche nach einer neuen Version und nach einem Update die Abfrage der Versionshinweise. Beides lässt sich abschalten.</dd></div>
-          <div><dt>Bleibt auf der Festplatte</dt><dd>Verlauf, gespeicherte API-Schlüssel und zwischengespeicherte Audiodateien, alles verschlüsselt. Legen Sie unter Linux zusätzlich ein Passwort fest: Ohne Passwort liegt der Schlüssel für die Verschlüsselung im selben Ordner.</dd></div>
-          <div><dt>Nicht geschützt</dt><dd>Ein Programm, das unter Ihrem Benutzerkonto läuft, während der Rechner entsperrt ist, kann all das trotzdem lesen.</dd></div>
-        </dl>
-        <figure>
-          <img src="../site/shots/de/secret-dark.webp" width="1200" height="678" loading="lazy" alt="Die Schnellübersetzung ist angehalten, weil der Text ein GitHub-Token enthalten könnte">
-          <figcaption>Einen Zugangsschlüssel mitkopiert? Hakata hält an und fragt nach. <b>Sicher übersetzen</b> sendet einen Platzhalter und setzt den Schlüssel im Ergebnis wieder ein. Erkannt werden gängige Arten von Schlüsseln, andere können durchrutschen. Der abgebildete Schlüssel ist erfunden.</figcaption>
-        </figure>
+    <section class="tile privacy" id="privacy">
+      <h2>Wohin Ihr Text geht</h2>
+      <dl class="facts">
+        <div><dt>An Ihren Anbieter</dt><dd>Was Sie übersetzen, samt Optionen und Kontext. Auch was Sie diktieren oder sich vorlesen lassen, geht dorthin. Die Erkennung der Sprache und die Transliteration können über den Anbieter laufen, den Sie für die Qualität „Basis“ eingestellt haben, selbst wenn Sie mit einem anderen übersetzen.</dd></div>
+        <div><dt>Mit lokalen Modellen</dt><dd>Laufen alle eingestellten Modelle auf Ihrem Rechner, bleibt der Text dort.</dd></div>
+        <div><dt>Kein Hakata-Server</dt><dd>Anfragen gehen direkt an Ihren Anbieter. Ein Konto bei Hakata gibt es nicht.</dd></div>
+      </dl>
+    </section>
+
+    <section class="tile window">
+      <div class="split">
+        <h2>Verfeinern Sie die Übersetzung im Hauptfenster</h2>
+        <p>Andere Fassungen des ganzen Textes mit markierten Unterschieden, Bearbeiten von Hand und Rückübersetzung. Verlauf mit Suche, Ton, Stil und Vorlagen. Lange Texte werden in Teilen übersetzt, und Sie können eine Textdatei hineinziehen.</p>
+      </div>
+      <button type="button" class="zoom">
+        <picture>
+          <source data-scheme="dark" media="(prefers-color-scheme: dark)" srcset="../site/shots/de/main-dark.webp">
+          <img src="../site/shots/de/main-light.webp" width="2320" height="1440" loading="lazy" alt="Das Hakata-Fenster mit einem englischen Satz und seiner deutschen Übersetzung">
+        </picture>
+      </button>
+    </section>
+
+    <section class="tile also">
+      <h2>Was es sonst noch gibt</h2>
+      <div class="groups">
+        <div>
+          <h3>Übersetzung einstellen</h3>
+          <ul><li>Ton, Komplexität, Stil, Geschlecht von Sprecher und Adressat</li><li>Vorlagen</li><li>Glossar</li><li>Sprachregeln</li></ul>
+        </div>
+        <div>
+          <h3>Sprachen und Stimme</h3>
+          <ul><li>385 Sprachen und Varianten</li><li>Transliteration</li><li>Sprache, wenn Ihr Anbieter Sprachmodelle hat</li><li>Oberfläche in sieben Sprachen</li></ul>
+        </div>
+        <div>
+          <h3>Die App</h3>
+          <ul><li>Verlauf mit Suche und Favoriten</li><li>Getrennte Profile</li><li>Einfügen ohne Fenster (standardmäßig aus)</li><li>Läuft im Infobereich (unter Linux ist ein Tray nötig)</li></ul>
+        </div>
       </div>
     </section>
 
-    <section class="wrap also">
-      <h2>Was es sonst noch gibt</h2>
-      <dl>
-        <div><dt>385 Sprachen und Varianten</dt><dd>So lang ist die Liste. Wie gut die Übersetzung jeweils ist, hängt vom Modell ab.</dd></div>
-        <div><dt>Glossar</dt><dd>Geben Sie dem Modell vor, wie es Ihre Namen und Begriffe übersetzen soll, für jedes Sprachpaar.</dd></div>
-        <div><dt>Vorlagen</dt><dd>Ein Ton für berufliche E-Mails, ein anderer für Freunde. Umschalten mit Strg+1 bis Strg+9.</dd></div>
-        <div><dt>Rückübersetzung</dt><dd>Übersetzen Sie das Ergebnis zurück in die Ausgangssprache und sehen Sie, was sich verschoben hat.</dd></div>
-        <div><dt>Lange Texte</dt><dd>Werden in Teilen übersetzt. Bei jedem neuen Teil sieht das Modell das Ende des vorherigen.</dd></div>
-        <div><dt>Transliteration</dt><dd>Japanisch, Arabisch, Russisch und andere Schriften in lateinischen Buchstaben.</dd></div>
-        <div><dt>Diktat und Vorlesen</dt><dd>Diktieren Sie einen Text oder hören Sie sich die Übersetzung an, falls Ihr Anbieter Modelle für Diktat und Sprachausgabe hat.</dd></div>
-        <div><dt>Profile</dt><dd>Arbeit und Privates getrennt, jeweils mit eigenem Verlauf, eigenen Einstellungen und Schlüsseln.</dd></div>
-        <div><dt>Oberfläche</dt><dd>Deutsch, Englisch, Spanisch, Französisch, Japanisch, Russisch und Chinesisch.</dd></div>
+    <section class="tile security" id="security">
+      <h2>Sicherheit</h2>
+      <dl class="facts">
+        <div><dt>API-Schlüssel</dt><dd>Werden nur über HTTPS gesendet und nie an eine Adresse auf Ihrem Rechner oder im lokalen Netz. Weiterleitungen wird nicht gefolgt.</dd></div>
+        <div><dt>Bleibt auf der Festplatte</dt><dd>Verlauf, gespeicherte API-Schlüssel und zwischengespeicherte Audiodateien, alles verschlüsselt. Legen Sie unter Linux zusätzlich ein Passwort fest: Ohne Passwort liegt der Schlüssel für die Verschlüsselung im selben Ordner.</dd></div>
+        <div><dt>Protokolle</dt><dd>Das normale Protokoll enthält die übersetzten Texte nicht. Auf der Stufe Maximum werden Anfragen und Antworten unverschlüsselt gespeichert, auch bei gesetztem Passwort. API-Schlüssel werden in beiden Fällen entfernt.</dd></div>
+        <div><dt>Updates</dt><dd>Beim Start fragt Hakata bei GitHub nach einer neuen Version und nach einem Update nach den Versionshinweisen. Von Ihrem Text wird dabei nichts gesendet, und beides lässt sich abschalten.</dd></div>
+        <div><dt>Nicht geschützt</dt><dd>Ein Programm, das unter Ihrem Benutzerkonto läuft, während der Rechner entsperrt ist, kann all das trotzdem lesen.</dd></div>
+        <div><dt>Open Source</dt><dd>Der Code liegt unter der Lizenz AGPL-3.0 auf GitHub. Was hier steht, lässt sich nachprüfen.</dd></div>
       </dl>
+    </section>
+
+    <section class="download" id="download">
+      <h2>Download</h2>
+      <ul>
+        <li><b>Windows</b><span>10 oder neuer. x86, 64 Bit.</span><a href="https://github.com/hakata-project/hakata/releases/latest/download/Hakata-win-Setup.exe">Hakata-win-Setup.exe</a></li>
+        <li><b>Linux</b><span>x86, 64 Bit. Die Tastenkombinationen der Schnellübersetzung funktionieren mit X11 und KDE Plasma. GNOME 49 und 50 benötigen die in Hakata enthaltene Erweiterung.</span><a href="https://github.com/hakata-project/hakata/releases/latest/download/Hakata.AppImage">Hakata.AppImage</a></li>
+        <li><b>macOS</b><span>15 oder neuer. Beim ersten Start müssen Sie die App eventuell unter Systemeinstellungen → Datenschutz &amp; Sicherheit erlauben.</span><div><a href="https://github.com/hakata-project/hakata/releases/latest/download/Hakata-osx-arm64-Setup.pkg">Apple Silicon</a><a href="https://github.com/hakata-project/hakata/releases/latest/download/Hakata-osx-x64-Setup.pkg">Intel</a></div></li>
+      </ul>
+      <p><a href="https://github.com/hakata-project/hakata/releases">Portable Version und Prüfsummen</a></p>
     </section>
   </main>
 
-  <footer class="field" id="download">
+  <footer>
     <div class="wrap">
-      <h2>Download</h2>
-      <ul>
-        <li><b>Windows</b><span>10 oder neuer.</span><a href="https://github.com/hakata-project/hakata/releases/latest/download/Hakata-win-Setup.exe">Hakata-win-Setup.exe</a></li>
-        <li><b>Linux</b><span>x86, 64 Bit.</span><a href="https://github.com/hakata-project/hakata/releases/latest/download/Hakata.AppImage">Hakata.AppImage</a></li>
-        <li><b>macOS</b><span>15 oder neuer. Beim ersten Start müssen Sie die App eventuell unter Systemeinstellungen → Datenschutz &amp; Sicherheit erlauben.</span><div><a href="https://github.com/hakata-project/hakata/releases/latest/download/Hakata-osx-arm64-Setup.pkg">Apple Silicon</a><a href="https://github.com/hakata-project/hakata/releases/latest/download/Hakata-osx-x64-Setup.pkg">Intel</a></div></li>
-      </ul>
       <p class="links">
         <span>© 2026 <a href="https://github.com/regularentropy">regularentropy</a></span>
-        <a href="https://github.com/hakata-project/hakata/releases">Portable Version und Prüfsummen</a>
+        <a href="https://github.com/hakata-project/hakata">GitHub</a>
         <a href="https://github.com/hakata-project/hakata/issues">Problem melden</a>
         <a href="https://github.com/hakata-project/hakata/blob/dev/LICENSE">Lizenz</a>
       </p>
       <p class="analytics">Diese Website zählt Besuche mit Cloudflare Web Analytics, ohne Cookies.</p>
     </div>
   </footer>
+
+  <dialog id="viewer">
+    <button type="button" aria-label="Schließen">×</button>
+  </dialog>
 
   <script src="../site/site.js"></script>
   <!-- Cloudflare Web Analytics, works without cookies -->

@@ -54,12 +54,17 @@
   <link rel="stylesheet" href="../site/site.css">
 </head>
 <body>
-  <header class="field">
+  <header>
     <nav class="wrap">
       <a class="name" href="#top" id="top"><img src="../site/icon.svg" alt="" width="30" height="30">Hakata</a>
-      <a class="extra" href="#privacy">Приватность</a>
-      <a class="extra" href="#download">Скачать</a>
-      <a href="https://github.com/hakata-project/hakata">GitHub</a>
+      <div class="sections">
+        <a href="#features">Возможности</a>
+        <a href="#models">Модели</a>
+        <a href="#privacy">Приватность</a>
+        <a href="#security">Безопасность</a>
+      </div>
+      <a href="#download">Скачать</a>
+      <a class="extra external" href="https://github.com/hakata-project/hakata">GitHub</a>
       <details id="languages">
         <summary aria-label="Язык">RU</summary>
         <div>
@@ -83,12 +88,18 @@
         <p>Вставьте текст, выберите язык и тон и получите перевод. Hakata работает через ваш API-ключ и ту языковую модель, которую выберете вы.</p>
         <p class="get">
           <a class="btn" id="get" href="#download" data-windows="Скачать для Windows" data-linux="Скачать для Linux">Скачать</a>
-          <span>Бесплатно, с открытым кодом</span>
+          <span>Бесплатно, с открытым кодом<br><a href="#download">Windows · macOS · Linux</a><br><a href="#models">Нужен API-ключ или локальная модель</a></span>
         </p>
+        <ul class="highlights">
+          <li><a href="#features">Найдёт ключ доступа в тексте до отправки</a></li>
+          <li><a href="#words">Покажет другое слово прямо в переводе</a></li>
+          <li><a href="#popup">Откроется по двойному Ctrl+C</a></li>
+        </ul>
       </div>
 
       <section class="panes" aria-label="Пример перевода">
         <div class="source">
+          <p class="from">Русский</p>
           <p>Поезд опоздал, и мы пропустили начало. Не могли бы вы рассказать, что произошло?</p>
         </div>
         <div class="target">
@@ -110,98 +121,157 @@
     </div>
   </header>
 
-  <main>
-    <section class="wrap quick">
-      <picture>
-        <source data-scheme="dark" media="(prefers-color-scheme: dark)" srcset="../site/shots/ru/quick-dark.webp">
-        <img src="../site/shots/ru/quick-light.webp" width="1200" height="538" alt="Окно быстрого перевода: предложение на немецком, перевод на русский и кнопки «Перевести», «Копировать», «Открыть в Hakata» и «Вставить в приложение»">
-      </picture>
+  <main class="wrap tiles">
+    <section class="tile keys split" id="features">
+      <div>
+        <h2>Ключ в тексте? Hakata сначала спросит</h2>
+        <p>Перед отправкой программа ищет API-ключи, токены и приватные ключи. <b>Безопасный перевод</b> отправит модели заглушку и вернёт ключ в результат, если модель сохранит заглушку. Программа знает распространённые виды ключей и может пропустить другие. Ключ на снимке выдуман.</p>
+        <p>Проверка включена по умолчанию в главном окне и в быстром переводе, уровней два: «Стандартный» и «Строгий». То, что отправлено кнопкой «Безопасный перевод» или «Всё равно перевести», в историю не записывается.</p>
+      </div>
+      <button type="button" class="zoom">
+        <img src="../site/shots/ru/secret-dark.webp" width="1200" height="678" loading="lazy" alt="Быстрый перевод приостановлен: в тексте, возможно, есть токен GitHub">
+      </button>
+    </section>
+
+    <section class="tile half" id="words">
+      <h2>Примерьте другое слово прямо в переводе</h2>
+      <p>Выделите слово или фразу и нажмите Ctrl+I (на Mac Cmd+I). Наведите на вариант, и перевод покажет, как он встанет, а щелчок оставит его. У вариантов есть пояснения, и нужный можно добавить в глоссарий из той же карточки.</p>
+      <p>Главное окно может и само подчёркивать такие слова в коротких переводах. Это выключено, пока вы не включите: на каждый перевод тогда уходит ещё один запрос.</p>
+      <button type="button" class="zoom">
+        <picture>
+          <source data-scheme="dark" media="(prefers-color-scheme: dark)" srcset="../site/shots/ru/words-dark.webp">
+          <img src="../site/shots/ru/words-light.webp" width="1200" height="1060" loading="lazy" alt="Окно быстрого перевода с карточкой слова «quick»: три варианта с пояснениями">
+        </picture>
+      </button>
+    </section>
+
+    <section class="tile half" id="context">
+      <h2>Покажите переписку, и ответ переведётся по смыслу</h2>
+      <p>Выделите чат, письмо или страницу и нажмите Ctrl+Alt+J (на Mac Ctrl+Option+J). Быстрый перевод учтёт этот текст: значения слов, род, тон. Ваш ответ он переведёт на язык переписки.</p>
+      <p>Контекст держится, пока открыто окно, и уходит провайдеру вместе с каждой фразой. В Wayland клавишу сначала назначьте в настройках.</p>
+      <button type="button" class="zoom">
+        <picture>
+          <source data-scheme="dark" media="(prefers-color-scheme: dark)" srcset="../site/shots/ru/context-dark.webp">
+          <img src="../site/shots/ru/context-light.webp" width="1200" height="1060" loading="lazy" alt="Окно быстрого перевода: сообщение на немецком как контекст и ответ, переведённый на немецкий">
+        </picture>
+      </button>
+    </section>
+
+    <section class="tile split" id="popup">
       <div>
         <h2>Нажмите Ctrl+C дважды, чтобы перевести</h2>
         <p>Выделите фразу в браузере, чате или документе и скопируйте её два раза подряд. Перевод откроется в небольшом окне поверх того, что вы читали. Его можно поправить, скопировать или отправить обратно кнопкой <b>Вставить в приложение</b>.</p>
-        <p>Если удобнее одно сочетание, нажмите Ctrl+Alt+T (на Mac Ctrl+Option+T, а копировать там нужно через Cmd+C). Оба способа работают в Windows, macOS, Linux на X11 и в KDE Plasma. Для GNOME 49 и 50 нужно расширение из комплекта Hakata.</p>
+        <p>Если удобнее одно сочетание, нажмите Ctrl+Alt+T (на Mac Ctrl+Option+T, а копировать там нужно через Cmd+C). Работает и в Wayland: в KDE Plasma, а в GNOME 49 и 50 с расширением из комплекта.</p>
       </div>
+      <button type="button" class="zoom">
+        <picture>
+          <source data-scheme="dark" media="(prefers-color-scheme: dark)" srcset="../site/shots/ru/quick-dark.webp">
+          <img src="../site/shots/ru/quick-light.webp" width="1200" height="538" alt="Окно быстрого перевода: предложение на немецком, перевод на русский и кнопки «Перевести», «Копировать», «Открыть в Hakata» и «Вставить в приложение»">
+        </picture>
+      </button>
     </section>
 
-    <section class="wrap window">
-      <h2>Длинные тексты переводите в главном окне</h2>
-      <picture>
-        <source data-scheme="dark" media="(prefers-color-scheme: dark)" srcset="../site/shots/ru/main-dark.webp">
-        <img src="../site/shots/ru/main-light.webp" width="2320" height="1440" loading="lazy" alt="Окно Hakata с предложением на английском и его переводом на русский">
-      </picture>
-      <dl>
-        <div><dt>Слева</dt><dd>Прошлые переводы, цена каждого и общая сумма.</dd></div>
-        <div><dt>Сверху</dt><dd>Как должен звучать текст: официально или по-дружески, дословно или свободно, кто говорит и с кем.</dd></div>
-        <div><dt>Исходный текст</dt><dd>Ваш текст. Для отдельного слова можно посмотреть другие переводы.</dd></div>
-        <div><dt>Перевод</dt><dd>Результат, а под ним другие варианты. Отличия выделены зелёным.</dd></div>
-      </dl>
-    </section>
-
-    <section class="wrap provider">
-      <div>
-        <h2>Подключите модель, которая вам нужна</h2>
-        <p>Вы получаете API-ключ у провайдера и платите ему за свои переводы. Hakata проверена с Opper, OpenRouter, Ollama и LM Studio. Другие серверы с OpenAI-совместимым API тоже можно добавить, но они не проверены.</p>
-        <p>У быстрого перевода и у каждого уровня качества («Базовый», «Стандарт», «Лучший») может быть своя модель. Дешёвая подойдёт для переписки, а для договора можно взять посильнее.</p>
+    <section class="tile provider" id="models">
+      <div class="split">
+        <h2>Своя модель для каждой задачи</h2>
+        <div>
+          <p>Вы получаете API-ключ у провайдера и платите ему за свои переводы. Модели на вашем компьютере ключ не нужен, и платить за неё некому.</p>
+          <p>Быстрому переводу, карточке слова, голосу и каждому уровню качества можно задать своего провайдера и модель. Если цена модели известна, видно, сколько стоил каждый перевод.</p>
+        </div>
       </div>
+      <p>Hakata проверена с этими провайдерами:</p>
       <table>
-        <thead><tr><th scope="col">Провайдер</th><th scope="col">Базовый URL</th></tr></thead>
+        <thead><tr><th scope="col">Провайдер</th><th scope="col">Базовый URL</th><th scope="col">Модель</th></tr></thead>
         <tbody>
-          <tr><th scope="row">Opper</th><td><code>https://api.opper.ai<wbr>/v3/compat</code></td></tr>
-          <tr><th scope="row">OpenRouter</th><td><code>https://openrouter.ai<wbr>/api/v1</code></td></tr>
-          <tr><th scope="row">Локальный сервер</th><td>Его адрес на вашем компьютере. Проверено с Ollama и LM Studio, другие локальные серверы не проверялись.</td></tr>
+          <tr><th scope="row">OpenAI</th><td><code>https://api.openai.com<wbr>/v1</code></td><td><code>gpt-5.4-mini</code></td></tr>
+          <tr><th scope="row">OpenRouter</th><td><code>https://openrouter.ai<wbr>/api/v1</code></td><td><code>google/<wbr>gemini-3.8-flash</code></td></tr>
+          <tr><th scope="row">Gemini</th><td><code>https://generativelanguage<wbr>.googleapis.com<wbr>/v1beta/openai</code></td><td><code>gemini-4-helium</code></td></tr>
+          <tr><th scope="row">DeepSeek</th><td><code>https://api.deepseek.com<wbr>/v1</code></td><td><code>deepseek-flash</code></td></tr>
+          <tr><th scope="row">Ollama</th><td><code>http://localhost<wbr>:11434/v1</code></td><td><code>translategemma:4b</code></td></tr>
+          <tr><th scope="row">LM Studio</th><td><code>http://localhost<wbr>:1234/v1</code></td><td><code>google/<wbr>gemma-4-e4b</code></td></tr>
         </tbody>
       </table>
+      <p>При первом запуске мастер настройки поможет подключить провайдера. Любой другой сервер с OpenAI-совместимым API можно добавить по адресу, но с такими Hakata не проверена.</p>
     </section>
 
-    <section class="dark" id="privacy">
-      <div class="wrap privacy">
-        <h2>Куда уходит ваш текст</h2>
-        <dl>
-          <div><dt>Провайдеру</dt><dd>То, что вы переводите, вместе с настройками и контекстом. То, что вы диктуете или слушаете, тоже уходит ему. Определение языка и транслитерация могут идти через провайдера, выбранного для уровня качества «Базовый», даже если переводите вы через другого.</dd></div>
-          <div><dt>На GitHub</dt><dd>Проверка новой версии при запуске и запрос списка изменений после обновления. И то и другое можно отключить.</dd></div>
-          <div><dt>Остаётся на диске</dt><dd>История, сохранённые API-ключи и озвучка. Всё это зашифровано. В Linux задайте ещё и пароль: без него ключ шифрования лежит в той же папке.</dd></div>
-          <div><dt>От чего не защитит</dt><dd>Программа, запущенная под вашей учётной записью на разблокированном компьютере, всё равно сможет это прочитать.</dd></div>
-        </dl>
-        <figure>
-          <img src="../site/shots/ru/secret-dark.webp" width="1200" height="678" loading="lazy" alt="Быстрый перевод приостановлен: в тексте, возможно, есть токен GitHub">
-          <figcaption>Скопировали вместе с текстом ключ доступа? Hakata остановится и спросит. <b>Безопасный перевод</b> отправит вместо ключа заглушку, а в готовый текст вернёт сам ключ. Программа ищет распространённые виды ключей и может пропустить другие. Ключ на снимке выдуман.</figcaption>
-        </figure>
+    <section class="tile privacy" id="privacy">
+      <h2>Куда уходит ваш текст</h2>
+      <dl class="facts">
+        <div><dt>Провайдеру</dt><dd>То, что вы переводите, вместе с настройками и контекстом. То, что вы диктуете или слушаете, тоже уходит ему. Определение языка и транслитерация могут идти через провайдера, выбранного для уровня качества «Базовый», даже если переводите вы через другого.</dd></div>
+        <div><dt>С локальными моделями</dt><dd>Если все выбранные модели работают на вашем компьютере, текст остаётся на нём.</dd></div>
+        <div><dt>Своего сервера нет</dt><dd>Запросы идут прямо к вашему провайдеру. Учётную запись в Hakata заводить не нужно.</dd></div>
+      </dl>
+    </section>
+
+    <section class="tile window">
+      <div class="split">
+        <h2>Доработайте перевод в главном окне</h2>
+        <p>Другие варианты всего текста с выделенными отличиями, правка руками и обратный перевод. История с поиском, тон, стиль и пресеты. Длинный текст переводится по частям, а текстовый файл можно перетащить в окно.</p>
+      </div>
+      <button type="button" class="zoom">
+        <picture>
+          <source data-scheme="dark" media="(prefers-color-scheme: dark)" srcset="../site/shots/ru/main-dark.webp">
+          <img src="../site/shots/ru/main-light.webp" width="2320" height="1440" loading="lazy" alt="Окно Hakata с предложением на английском и его переводом на русский">
+        </picture>
+      </button>
+    </section>
+
+    <section class="tile also">
+      <h2>Что ещё есть</h2>
+      <div class="groups">
+        <div>
+          <h3>Настройка перевода</h3>
+          <ul><li>Тон, сложность, стиль, пол говорящего и адресата</li><li>Пресеты</li><li>Глоссарий</li><li>Языковые правила</li></ul>
+        </div>
+        <div>
+          <h3>Языки и голос</h3>
+          <ul><li>385 языков и вариантов</li><li>Транслитерация</li><li>Голос, если у провайдера есть речевые модели</li><li>Интерфейс на семи языках</li></ul>
+        </div>
+        <div>
+          <h3>Приложение</h3>
+          <ul><li>История с поиском и избранным</li><li>Отдельные профили</li><li>Вставка без окна (включается в настройках)</li><li>Работа из трея (в Linux нужен системный)</li></ul>
+        </div>
       </div>
     </section>
 
-    <section class="wrap also">
-      <h2>Что ещё есть</h2>
-      <dl>
-        <div><dt>385 языков и вариантов</dt><dd>Столько их в списке. Качество перевода зависит от модели.</dd></div>
-        <div><dt>Глоссарий</dt><dd>Подскажите модели, как переводить ваши имена и термины, отдельно для каждой пары языков.</dd></div>
-        <div><dt>Пресеты</dt><dd>Один тон для рабочей почты, другой для друзей. Переключаются клавишами от Ctrl+1 до Ctrl+9.</dd></div>
-        <div><dt>Обратный перевод</dt><dd>Переведите результат обратно на исходный язык и посмотрите, что изменилось.</dd></div>
-        <div><dt>Длинные тексты</dt><dd>Переводятся по частям. С каждой новой частью модель видит конец предыдущей.</dd></div>
-        <div><dt>Транслитерация</dt><dd>Текст на японском, арабском, русском и других языках, записанный латинскими буквами.</dd></div>
-        <div><dt>Голос</dt><dd>Надиктуйте текст или послушайте перевод, если у провайдера есть речевые модели.</dd></div>
-        <div><dt>Профили</dt><dd>Работа отдельно, дом отдельно: у каждого профиля своя история, свои настройки и ключи.</dd></div>
-        <div><dt>Языки интерфейса</dt><dd>Английский, немецкий, испанский, французский, японский, русский и китайский.</dd></div>
+    <section class="tile security" id="security">
+      <h2>Безопасность</h2>
+      <dl class="facts">
+        <div><dt>API-ключи</dt><dd>Отправляются только по HTTPS и никогда на адрес вашего компьютера или локальной сети. Перенаправления не выполняются.</dd></div>
+        <div><dt>Остаётся на диске</dt><dd>История, сохранённые API-ключи и озвучка. Всё это зашифровано. В Linux задайте ещё и пароль: без него ключ шифрования лежит в той же папке.</dd></div>
+        <div><dt>Логи</dt><dd>В обычный лог переводимые тексты не пишутся. На уровне «Максимум» запросы и ответы сохраняются без шифрования, даже если стоит пароль. API-ключи вырезаются в обоих случаях.</dd></div>
+        <div><dt>Обновления</dt><dd>При запуске Hakata спрашивает у GitHub, нет ли новой версии, а после обновления запрашивает список изменений. Ваш текст в этих запросах не передаётся, и то и другое можно отключить.</dd></div>
+        <div><dt>От чего не защитит</dt><dd>Программа, запущенная под вашей учётной записью на разблокированном компьютере, всё равно сможет это прочитать.</dd></div>
+        <div><dt>Открытый код</dt><dd>Код лежит на GitHub под лицензией AGPL-3.0, так что написанное здесь можно проверить.</dd></div>
       </dl>
+    </section>
+
+    <section class="download" id="download">
+      <h2>Скачать</h2>
+      <ul>
+        <li><b>Windows</b><span>10 или новее. 64-разрядный x86.</span><a href="https://github.com/hakata-project/hakata/releases/latest/download/Hakata-win-Setup.exe">Hakata-win-Setup.exe</a></li>
+        <li><b>Linux</b><span>64-разрядный x86. Сочетания клавиш быстрого перевода работают на X11 и в KDE Plasma. Для GNOME 49 и 50 нужно расширение из комплекта Hakata.</span><a href="https://github.com/hakata-project/hakata/releases/latest/download/Hakata.AppImage">Hakata.AppImage</a></li>
+        <li><b>macOS</b><span>15 или новее. При первом запуске, возможно, придётся разрешить программу в разделе «Системные настройки» → «Конфиденциальность и безопасность».</span><div><a href="https://github.com/hakata-project/hakata/releases/latest/download/Hakata-osx-arm64-Setup.pkg">Apple Silicon</a><a href="https://github.com/hakata-project/hakata/releases/latest/download/Hakata-osx-x64-Setup.pkg">Intel</a></div></li>
+      </ul>
+      <p><a href="https://github.com/hakata-project/hakata/releases">Портативная версия и контрольные суммы</a></p>
     </section>
   </main>
 
-  <footer class="field" id="download">
+  <footer>
     <div class="wrap">
-      <h2>Скачать</h2>
-      <ul>
-        <li><b>Windows</b><span>10 или новее.</span><a href="https://github.com/hakata-project/hakata/releases/latest/download/Hakata-win-Setup.exe">Hakata-win-Setup.exe</a></li>
-        <li><b>Linux</b><span>64-разрядный x86.</span><a href="https://github.com/hakata-project/hakata/releases/latest/download/Hakata.AppImage">Hakata.AppImage</a></li>
-        <li><b>macOS</b><span>15 или новее. При первом запуске, возможно, придётся разрешить программу в разделе «Системные настройки» → «Конфиденциальность и безопасность».</span><div><a href="https://github.com/hakata-project/hakata/releases/latest/download/Hakata-osx-arm64-Setup.pkg">Apple Silicon</a><a href="https://github.com/hakata-project/hakata/releases/latest/download/Hakata-osx-x64-Setup.pkg">Intel</a></div></li>
-      </ul>
       <p class="links">
         <span>© 2026 <a href="https://github.com/regularentropy">regularentropy</a></span>
-        <a href="https://github.com/hakata-project/hakata/releases">Портативная версия и контрольные суммы</a>
+        <a href="https://github.com/hakata-project/hakata">GitHub</a>
         <a href="https://github.com/hakata-project/hakata/issues">Сообщить о проблеме</a>
         <a href="https://github.com/hakata-project/hakata/blob/dev/LICENSE">Лицензия</a>
       </p>
       <p class="analytics">Этот сайт считает посещения через Cloudflare Web Analytics, без cookie.</p>
     </div>
   </footer>
+
+  <dialog id="viewer">
+    <button type="button" aria-label="Закрыть">×</button>
+  </dialog>
 
   <script src="../site/site.js"></script>
   <!-- Cloudflare Web Analytics, works without cookies -->
