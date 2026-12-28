@@ -1,0 +1,25 @@
+---
+import type { Language } from "../i18n";
+import { screenshot } from "../lib/screenshot";
+import Shot from "./react/Shot";
+import Tile from "./Tile.astro";
+
+interface Props {
+  language: Language;
+}
+
+const { code, texts: t } = Astro.props.language;
+---
+
+<!-- between 901 and 1100px the small window shrinks too far beside its text -->
+<Tile
+  id="popup"
+  class="col-span-12 grid grid-cols-[minmax(0,5fr)_minmax(0,7fr)] items-start gap-x-10 gap-y-5 max-tablet:grid-cols-1 tablet:max-wide:grid-cols-1"
+>
+  <div>
+    <h2>{t.quickTitle}</h2>
+    <p set:html={t.quickText} />
+    <p>{t.quickShortcut}</p>
+  </div>
+  <Shot client:load light={screenshot(code, "quick-light")} dark={screenshot(code, "quick-dark")} alt={t.quickAlt} closeLabel={t.close} />
+</Tile>

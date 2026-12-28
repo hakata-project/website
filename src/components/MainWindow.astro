@@ -1,0 +1,20 @@
+---
+import type { Language } from "../i18n";
+import { screenshot } from "../lib/screenshot";
+import Shot from "./react/Shot";
+import Tile from "./Tile.astro";
+
+interface Props {
+  language: Language;
+}
+
+const { code, texts: t } = Astro.props.language;
+---
+
+<Tile>
+  <div class="mb-6 grid grid-cols-[minmax(0,5fr)_minmax(0,7fr)] items-start gap-x-10 gap-y-5 max-tablet:grid-cols-1 [&_p]:m-0">
+    <h2>{t.mainTitle}</h2>
+    <p>{t.mainText}</p>
+  </div>
+  <Shot client:load light={screenshot(code, "main-light")} dark={screenshot(code, "main-dark")} alt={t.mainAlt} closeLabel={t.close} lazy />
+</Tile>

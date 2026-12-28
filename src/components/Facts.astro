@@ -1,0 +1,17 @@
+---
+interface Props {
+  facts: [title: string, text: string][];
+  class?: string;
+}
+
+const { facts, class: className } = Astro.props;
+---
+
+<dl class:list={["mt-6 grid grid-cols-3 gap-x-8", className]}>
+  {facts.map(([title, text]) => (
+    <div class="grid content-start gap-1.5 border-t border-line py-[18px] max-phone:gap-1">
+      <dt>{title}</dt>
+      <dd>{text}</dd>
+    </div>
+  ))}
+</dl>

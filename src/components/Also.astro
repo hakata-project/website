@@ -1,0 +1,24 @@
+---
+import type { Language } from "../i18n";
+import Tile from "./Tile.astro";
+
+interface Props {
+  language: Language;
+}
+
+const { texts: t } = Astro.props.language;
+---
+
+<Tile>
+  <h2 class="mb-5">{t.alsoTitle}</h2>
+  <div class="grid grid-cols-3 gap-x-8 gap-y-6 max-phone:grid-cols-1">
+    {t.also.map(group => (
+      <div class="border-t border-line pt-[18px]">
+        <h3 class="mb-2 font-bold">{group.title}</h3>
+        <ul>
+          {group.items.map(item => <li class="py-[5px] text-muted">{item}</li>)}
+        </ul>
+      </div>
+    ))}
+  </div>
+</Tile>

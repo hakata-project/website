@@ -1,0 +1,54 @@
+---
+import type { Language } from "../i18n";
+import Tile from "./Tile.astro";
+
+interface Props {
+  language: Language;
+}
+
+const { texts: t } = Astro.props.language;
+
+// an address or a model may break between its parts
+const providers = [
+  { name: "OpenAI", url: ["https://api.openai.com", "/v1"], model: ["gpt-5.4-mini"] },
+  { name: "OpenRouter", url: ["https://openrouter.ai", "/api/v1"], model: ["google/", "gemini-3.8-flash"] },
+  { name: "Gemini", url: ["https://generativelanguage", ".googleapis.com", "/v1beta/openai"], model: ["gemini-4-helium"] },
+  { name: "DeepSeek", url: ["https://api.deepseek.com", "/v1"], model: ["deepseek-flash"] },
+  { name: "Ollama", url: ["http://localhost", ":11434/v1"], model: ["translategemma:4b"] },
+  { name: "LM Studio", url: ["http://localhost", ":1234/v1"], model: ["google/", "gemma-4-e4b"] },
+];
+
+// on a phone each address gets the full width, under the name of its provider
+const cell = "border-b border-line py-[15px] pr-4 align-baseline max-phone:block max-phone:border-0 max-phone:p-0";
+const head = "border-b border-line pr-4 pb-[15px] text-[15px] font-normal text-muted max-phone:border-0 max-phone:p-0";
+---
+
+<Tile id="models">
+  <div class="mb-8 grid grid-cols-[minmax(0,5fr)_minmax(0,7fr)] items-start gap-x-10 gap-y-5 max-tablet:grid-cols-1">
+    <h2>{t.providerTitle}</h2>
+    <div>
+      <p>{t.providerText}</p>
+      <p>{t.providerModels}</p>
+    </div>
+  </div>
+  <p>{t.providerTested}</p>
+  <table class="mt-6 w-full border-collapse text-left max-phone:block">
+    <thead class="max-phone:absolute max-phone:[clip-path:inset(50%)]">
+      <tr>
+        <th class={head} scope="col">{t.provider}</th>
+        <th class={head} scope="col">{t.baseUrl}</th>
+        <th class={head} scope="col">{t.model}</th>
+      </tr>
+    </thead>
+    <tbody class="max-phone:block">
+      {providers.map(provider => (
+        <tr class="max-phone:block max-phone:border-b max-phone:border-line max-phone:py-3">
+          <th class={`${cell} whitespace-nowrap`} scope="row">{provider.name}</th>
+          <td class={cell}><code>{provider.url.map((part, index) => <Fragment>{index > 0 && <wbr>}{part}</Fragment>)}</code></td>
+          <td class={`${cell} text-muted`}><code>{provider.model.map((part, index) => <Fragment>{index > 0 && <wbr>}{part}</Fragment>)}</code></td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+  <p>{t.providerOther}</p>
+</Tile>

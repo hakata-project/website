@@ -1,0 +1,25 @@
+---
+import type { Language } from "../i18n";
+import { screenshot } from "../lib/screenshot";
+import Shot from "./react/Shot";
+import Tile from "./Tile.astro";
+
+interface Props {
+  language: Language;
+}
+
+const { code, texts: t } = Astro.props.language;
+---
+
+<Tile
+  id="features"
+  class="col-span-12 grid grid-cols-[minmax(0,5fr)_minmax(0,7fr)] items-start gap-x-10 gap-y-5 max-tablet:grid-cols-1"
+  dark
+>
+  <div>
+    <h2>{t.keysTitle}</h2>
+    <p set:html={t.secretText} />
+    <p>{t.secretsText}</p>
+  </div>
+  <Shot client:load light={screenshot(code, "secret-dark")} alt={t.secretAlt} closeLabel={t.close} lazy />
+</Tile>

@@ -1,0 +1,26 @@
+---
+import type { Language } from "../i18n";
+import Facts from "./Facts.astro";
+import Tile from "./Tile.astro";
+
+interface Props {
+  language: Language;
+}
+
+const { texts: t } = Astro.props.language;
+---
+
+<Tile id="security">
+  <h2>{t.securityTitle}</h2>
+  <Facts
+    class="max-wide:grid-cols-2 max-phone:grid-cols-1"
+    facts={[
+      [t.apiKeys, t.apiKeysText],
+      [t.onDisk, t.onDiskText],
+      [t.logs, t.logsText],
+      [t.updates, t.updatesText],
+      [t.notCovered, t.notCoveredText],
+      [t.openSource, t.openSourceText],
+    ]}
+  />
+</Tile>

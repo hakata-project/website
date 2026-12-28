@@ -1,0 +1,47 @@
+---
+import { languages, pagePath, type Language } from "../i18n";
+import { repository } from "../lib/links";
+import LanguageMenu from "./react/LanguageMenu";
+import ThemeToggle from "./react/ThemeToggle";
+
+interface Props {
+  language: Language;
+}
+
+const { language } = Astro.props;
+const t = language.texts;
+const link = "whitespace-nowrap rounded-md py-[9px] no-underline decoration-auto hover:underline";
+const gap = "gap-[clamp(14px,6vw-40px,32px)]";
+const sections = [
+  ["#features", t.navFeatures],
+  ["#models", t.navModels],
+  ["#privacy", t.navPrivacy],
+  ["#security", t.navSecurity],
+];
+---
+
+<nav class={`mx-auto flex w-[min(1240px,100%-40px)] items-center py-3.5 ${gap} max-tablet:flex-wrap max-tablet:gap-y-0 max-phone:gap-2.5 max-narrow:gap-1.5`}>
+  <a class={`${link} mr-auto flex items-center gap-2.5 text-[21px] font-semibold tracking-[-.03em] max-narrow:gap-1.5 max-narrow:text-[18px]`} href="#top" id="top">
+    <img class="w-[30px]" src="/site/icon.svg" alt="" width="30" height="30">Hakata
+  </a>
+  <!-- on narrow screens the section links move to their own row, which scrolls sideways -->
+  <div class="contents max-tablet:order-1 max-tablet:flex max-tablet:basis-full max-tablet:gap-[22px] max-tablet:overflow-x-auto max-tablet:pr-8 max-tablet:text-[15px] max-tablet:[mask-image:linear-gradient(to_right,#000_calc(100%-32px),#0000)] max-tablet:[scrollbar-width:none]">
+    {sections.map(([href, label]) => <a class={`${link} max-tablet:flex-none max-tablet:focus-visible:-outline-offset-3`} href={href}>{label}</a>)}
+  </div>
+  <a class={link} href="#download">{t.download}</a>
+  <a class={`${link} rounded-none border-l border-line pl-[clamp(14px,6vw-40px,32px)] max-phone:hidden`} href={repository}>GitHub<span class="ml-[3px]" aria-hidden="true">↗</span></a>
+  <LanguageMenu
+    client:load
+    label={t.language}
+    current={language.code}
+    links={languages.map(l => ({ code: l.code, name: l.name, href: pagePath(l) }))}
+  />
+  <ThemeToggle client:load label={t.darkTheme} />
+  <!-- a language picked in the menu wins over the browser's one, even when picked before React arrives -->
+  <script is:inline>
+    document.addEventListener("click", event => {
+      const link = event.target.closest("#languages a");
+      if (link) localStorage.setItem("language", link.lang);
+    });
+  </script>
+</nav>

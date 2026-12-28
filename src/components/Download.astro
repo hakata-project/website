@@ -1,0 +1,17 @@
+---
+import type { Language } from "../i18n";
+import { releases } from "../lib/links";
+import DownloadList from "./react/DownloadList";
+
+interface Props {
+  language: Language;
+}
+
+const { texts: t } = Astro.props.language;
+---
+
+<section class="col-span-12 scroll-mt-4" id="download">
+  <h2 class="mb-5">{t.download}</h2>
+  <DownloadList client:load texts={{ windows: t.windowsText, linux: t.linuxText, mac: t.macText }} />
+  <p class="mt-4 text-muted"><a class="text-ink" href={releases}>{t.portable}</a></p>
+</section>

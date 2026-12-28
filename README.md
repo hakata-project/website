@@ -2,10 +2,16 @@
 
 The website of [Hakata](https://github.com/hakata-project/hakata), a desktop translator: https://gethakata.com
 
-The pages are plain HTML, built from one template and one text file per language.
+Built with [Astro](https://astro.build), [Tailwind CSS](https://tailwindcss.com) and [React](https://react.dev). It needs Node.js 22.23.4 or newer.
 
-1. Edit `_src/template.html`, or the texts in `_src/<language>.json`.
-2. Run `node _src/build.js`. It needs only Node.js.
-3. Commit the sources together with the built pages.
+```sh
+npm install
+npm run dev      # a local server that reloads on every change
+npm run build    # type check, then the site in dist/
+```
 
-Do not edit `index.html` files by hand: the next build overwrites them.
+- Texts: `src/i18n/<language>.json`. The build fails when a language misses a key.
+- Page: `src/pages/[...lang].astro`, its blocks in `src/components/`, the interactive ones in `src/components/react/`.
+- Pictures, fonts and `CNAME`: `public/`. Screenshots are `public/site/shots/<language>/`, as lossless WebP.
+
+A push to `main` publishes the site through GitHub Actions (`.github/workflows/deploy.yml`). In the repository settings, Pages → Source must be **GitHub Actions**.

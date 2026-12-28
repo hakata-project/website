@@ -1,0 +1,28 @@
+---
+import type { Language } from "../i18n";
+import { screenshot } from "../lib/screenshot";
+import Shot from "./react/Shot";
+import Tile from "./Tile.astro";
+
+interface Props {
+  language: Language;
+}
+
+const { code, texts: t } = Astro.props.language;
+---
+
+<!-- beside the next tile, their screenshots level at the bottom -->
+<Tile id="words" class="col-span-6 flex flex-col max-tablet:col-span-12">
+  <h2>{t.wordsTitle}</h2>
+  <p>{t.wordsText}</p>
+  <p>{t.wordsAuto}</p>
+  <Shot
+    client:load
+    className="mt-auto pt-6"
+    light={screenshot(code, "words-light")}
+    dark={screenshot(code, "words-dark")}
+    alt={t.wordsAlt}
+    closeLabel={t.close}
+    lazy
+  />
+</Tile>

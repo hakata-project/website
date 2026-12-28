@@ -1,0 +1,24 @@
+---
+import type { Language } from "../i18n";
+import Facts from "./Facts.astro";
+import Tile from "./Tile.astro";
+
+interface Props {
+  language: Language;
+}
+
+const { texts: t } = Astro.props.language;
+---
+
+<Tile id="privacy">
+  <h2>{t.privacyTitle}</h2>
+  <!-- three facts in two columns would leave one alone -->
+  <Facts
+    class="max-tablet:grid-cols-1"
+    facts={[
+      [t.toProvider, t.toProviderText],
+      [t.local, t.localText],
+      [t.noServer, t.noServerText],
+    ]}
+  />
+</Tile>

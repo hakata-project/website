@@ -1,0 +1,19 @@
+---
+import { pane, paneColors } from "../lib/classes";
+
+interface Props {
+  id?: string;
+  class?: string;
+  // dark in both themes, like the source pane
+  dark?: boolean;
+}
+
+const { id, class: className = "col-span-12", dark } = Astro.props;
+const colors = dark
+  ? "border-[#FFFFFF17] bg-source text-[#FAFAFA] [&_p]:text-[#B4B4BD] [&_b]:text-[#FAFAFA] [&_img]:border-[#3F3F46]"
+  : `${paneColors} [&_p]:text-muted [&_dd]:text-muted [&_b]:text-ink [&_p_a]:text-ink`;
+---
+
+<section class:list={[pane, colors, "scroll-mt-4 [&_h2]:text-[length:clamp(26px,2.5vw,34px)]", className]} id={id}>
+  <slot />
+</section>

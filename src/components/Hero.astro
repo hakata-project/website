@@ -1,0 +1,58 @@
+---
+import { examples, languageName, type Language } from "../i18n";
+import { amberButton } from "../lib/classes";
+import ExampleDemo from "./react/ExampleDemo";
+import GetButton from "./react/GetButton";
+
+interface Props {
+  language: Language;
+}
+
+const { code, texts: t } = Astro.props.language;
+const highlights = [
+  ["#features", t.highlightKeys],
+  ["#words", t.highlightWords],
+  ["#popup", t.highlightPopup],
+];
+const targets = ["en", "fr", "de", "es", "ja", "ru"]
+  .filter(target => target !== code)
+  .slice(0, 5)
+  .map(target => ({ code: target, label: languageName(target, code), ...examples[target] }));
+const paragraph = "max-w-[30em] text-muted";
+---
+
+<div class="mx-auto grid w-[min(1240px,100%-40px)] grid-cols-[minmax(0,5fr)_minmax(0,7fr)] items-start gap-x-[clamp(32px,6vw,80px)] gap-y-8 pt-[clamp(32px,5vw,72px)] pb-(--between) max-tablet:grid-cols-1">
+  <div>
+    <h1>{t.h1}</h1>
+    <p class={`${paragraph} mt-6`}>{t.lead}</p>
+    <p class={`${paragraph} mt-8 flex flex-wrap items-center gap-x-5 gap-y-3`}>
+      <GetButton
+        client:load
+        className={`rounded-[10px] px-[22px] py-[13px] font-semibold no-underline ${amberButton}`}
+        labels={{ any: t.download, windows: t.downloadWindows, linux: t.downloadLinux }}
+      />
+      <span>{t.free}<br><a href="#download">Windows · macOS · Linux</a><br><a href="#models">{t.needs}</a></span>
+    </p>
+    <!-- the three things that set the app apart, each leading to its pane -->
+    <ul class="mt-7 max-w-[30em]">
+      {highlights.map(([href, label]) => (
+        <li><a class="block py-1.5 no-underline decoration-auto hover:underline" href={href}>{label}<span class="text-[light-dark(#8A6100,var(--color-amber))]" aria-hidden="true">&nbsp;↓</span></a></li>
+      ))}
+    </ul>
+  </div>
+
+  <ExampleDemo
+    client:load
+    sourceLanguage={languageName(code.slice(0, 2), code)}
+    source={examples[code].formal}
+    targets={targets}
+    texts={{
+      exampleLabel: t.exampleLabel,
+      translateInto: t.translateInto,
+      formality: t.formality,
+      formal: t.formal,
+      informal: t.informal,
+      note: t.exampleNote,
+    }}
+  />
+</div>

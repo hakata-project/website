@@ -1,0 +1,27 @@
+---
+import type { Language } from "../i18n";
+import { screenshot } from "../lib/screenshot";
+import Shot from "./react/Shot";
+import Tile from "./Tile.astro";
+
+interface Props {
+  language: Language;
+}
+
+const { code, texts: t } = Astro.props.language;
+---
+
+<Tile id="context" class="col-span-6 flex flex-col max-tablet:col-span-12">
+  <h2>{t.contextTitle}</h2>
+  <p>{t.contextText}</p>
+  <p>{t.contextNote}</p>
+  <Shot
+    client:load
+    className="mt-auto pt-6"
+    light={screenshot(code, "context-light")}
+    dark={screenshot(code, "context-dark")}
+    alt={t.contextAlt}
+    closeLabel={t.close}
+    lazy
+  />
+</Tile>
