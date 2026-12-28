@@ -15,7 +15,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      # installs, runs "npm run build" and uploads dist/
+      # installs, runs "pnpm run build" and uploads dist/
       - uses: withastro/action@v6
 
   deploy:
