@@ -32,7 +32,7 @@
   "wordsText": "Sélectionnez un mot ou une expression et appuyez sur Ctrl+I (Cmd+I sur Mac). Pointez un choix et la traduction montre ce qu’il donne\u00a0; un clic le garde. Les choix sont expliqués, et vous pouvez en ajouter un au glossaire depuis la même carte.",
   "wordsAuto": "La fenêtre principale peut aussi souligner ces mots dans les traductions courtes. C’est désactivé tant que vous ne l’activez pas, car chaque traduction demande alors une requête de plus.",
   "wordsAlt": "La fenêtre de traduction rapide avec une carte pour le mot «\u00a0quick\u00a0»\u00a0: trois choix expliqués",
-  "contextTitle": "Montrez la conversation, et votre réponse s’y accorde",
+  "contextTitle": "Répondre avec la conversation en contexte",
   "contextText": "Sélectionnez une discussion, un e-mail ou une page et appuyez sur Ctrl+Alt+J (Ctrl+Option+J sur Mac). La traduction rapide tient compte de ce texte\u00a0: le sens des mots, le genre, le ton. Votre réponse est traduite dans la langue de la conversation.",
   "contextNote": "Le contexte reste tant que la fenêtre est ouverte et part chez votre fournisseur avec chaque phrase. Sous Wayland, définissez d’abord le raccourci dans les paramètres.",
   "contextAlt": "La fenêtre de traduction rapide avec un message en contexte et la réponse traduite dans sa langue",
@@ -70,7 +70,7 @@
   "openSource": "Code ouvert",
   "openSourceText": "Le code est sur GitHub sous licence AGPL-3.0\u00a0: ce que dit cette page peut être vérifié.",
   "secretAlt": "La traduction rapide est en pause, car le texte contient peut-être un jeton GitHub",
-  "keysTitle": "Une clé dans le texte\u00a0? Hakata demande d’abord",
+  "keysTitle": "Hakata demande avant d’envoyer une clé",
   "secretText": "Avant l’envoi, l’application cherche les clés API, les jetons et les clés privées. <b>Traduire sans risque</b> envoie au modèle un substitut et remet la clé dans le résultat, si le modèle conserve le substitut. Elle connaît les types de clés courants et peut en manquer d’autres. La clé de l’image est inventée.",
   "alsoTitle": "Et aussi",
   "also": [
