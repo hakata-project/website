@@ -21,10 +21,11 @@ const targets = ["en", "fr", "de", "es", "ja", "ru"]
 const paragraph = "max-w-[30em] text-muted";
 ---
 
-<div class="mx-auto grid w-[min(1240px,100%-40px)] grid-cols-[minmax(0,5fr)_minmax(0,7fr)] items-start gap-x-[clamp(32px,6vw,80px)] gap-y-8 pt-[clamp(32px,5vw,72px)] pb-(--between) max-tablet:grid-cols-1">
+<div class="mx-auto grid w-[min(1240px,100%-40px)] grid-cols-[minmax(0,5fr)_minmax(0,7fr)] items-start gap-x-[clamp(32px,6vw,80px)] gap-y-8 pt-[clamp(32px,5vw,72px)] pb-(--between) max-tablet:grid-cols-1 tablet:grid-rows-[auto_1fr]">
   <div>
     <h1>{t.h1}</h1>
-    <p class={`${paragraph} mt-6`}>{t.lead}</p>
+    <p class="mt-4 text-[clamp(22px,2vw,28px)] leading-tight tracking-[-.015em] text-balance">{t.slogan}</p>
+    <p class={`${paragraph} mt-5`}>{t.lead}</p>
     <p class={`${paragraph} mt-8 flex flex-wrap items-center gap-x-5 gap-y-3`}>
       <GetButton
         client:load
@@ -33,26 +34,30 @@ const paragraph = "max-w-[30em] text-muted";
       />
       <span>{t.free}<br><a href="#download">Windows · macOS · Linux</a><br><a href="#models">{t.needs}</a></span>
     </p>
-    <!-- the three things that set the app apart, each leading to its pane -->
-    <ul class="mt-7 max-w-[30em]">
-      {highlights.map(([href, label]) => (
-        <li><a class="block py-1.5 no-underline decoration-auto hover:underline" href={href}>{label}<span class="text-[light-dark(#8A6100,var(--color-amber))]" aria-hidden="true">&nbsp;↓</span></a></li>
-      ))}
-    </ul>
   </div>
 
-  <ExampleDemo
-    client:load
-    sourceLanguage={languageName(code.slice(0, 2), code)}
-    source={examples[code].formal}
-    targets={targets}
-    texts={{
-      exampleLabel: t.exampleLabel,
-      translateInto: t.translateInto,
-      formality: t.formality,
-      formal: t.formal,
-      informal: t.informal,
-      note: t.exampleNote,
-    }}
-  />
+  <!-- before the links in the markup, so that a phone shows the example right under the download button -->
+  <div class="tablet:col-start-2 tablet:row-start-1 tablet:row-span-2">
+    <ExampleDemo
+      client:load
+      sourceLanguage={languageName(code.slice(0, 2), code)}
+      source={examples[code].formal}
+      targets={targets}
+      texts={{
+        exampleLabel: t.exampleLabel,
+        translateInto: t.translateInto,
+        formality: t.formality,
+        formal: t.formal,
+        informal: t.informal,
+        note: t.exampleNote,
+      }}
+    />
+  </div>
+
+  <!-- the three things that set the app apart, each leading to its pane -->
+  <ul class="max-w-[30em] tablet:col-start-1">
+    {highlights.map(([href, label]) => (
+      <li><a class="block py-1.5 no-underline decoration-auto hover:underline" href={href}>{label}<span class="text-[light-dark(#8A6100,var(--color-amber))]" aria-hidden="true">&nbsp;↓</span></a></li>
+    ))}
+  </ul>
 </div>

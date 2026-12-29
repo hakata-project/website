@@ -20,13 +20,13 @@ const sections = [
 ];
 ---
 
-<nav class={`mx-auto flex w-[min(1240px,100%-40px)] items-center py-3.5 ${gap} max-tablet:flex-wrap max-tablet:gap-y-0 max-phone:gap-2.5 max-narrow:gap-1.5`}>
+<nav class={`mx-auto flex w-[min(1240px,100%-40px)] items-center py-3.5 ${gap} max-menu:flex-wrap max-menu:gap-y-0 max-phone:gap-2.5 max-narrow:gap-1.5`}>
   <a class={`${link} mr-auto flex items-center gap-2.5 text-[21px] font-semibold tracking-[-.03em] max-narrow:gap-1.5 max-narrow:text-[18px]`} href="#top" id="top">
-    <img class="w-[30px]" src="/site/icon.svg" alt="" width="30" height="30">Hakata
+    <img class="w-[30px] shrink-0" src="/site/icon.svg" alt="" width="30" height="30">Hakata
   </a>
-  <!-- on narrow screens the section links move to their own row, which scrolls sideways -->
-  <div class="contents max-tablet:order-1 max-tablet:flex max-tablet:basis-full max-tablet:gap-[22px] max-tablet:overflow-x-auto max-tablet:pr-8 max-tablet:text-[15px] max-tablet:[mask-image:linear-gradient(to_right,#000_calc(100%-32px),#0000)] max-tablet:[scrollbar-width:none]">
-    {sections.map(([href, label]) => <a class={`${link} max-tablet:flex-none max-tablet:focus-visible:-outline-offset-3`} href={href}>{label}</a>)}
+  <!-- where one row is too short, the section links move to their own row, which scrolls sideways -->
+  <div class="contents max-menu:order-1 max-menu:flex max-menu:basis-full max-menu:gap-[22px] max-menu:overflow-x-auto max-menu:pr-8 max-menu:text-[15px] max-menu:[mask-image:linear-gradient(to_right,#000_calc(100%-32px),#0000)] max-menu:[scrollbar-width:none]">
+    {sections.map(([href, label]) => <a class={`${link} max-menu:flex-none max-menu:focus-visible:-outline-offset-3`} href={href}>{label}</a>)}
   </div>
   <a class={link} href="#download">{t.download}</a>
   <a class={`${link} rounded-none border-l border-line pl-[clamp(14px,6vw-40px,32px)] max-phone:hidden`} href={docs}>{t.docs}<span class="ml-[3px]" aria-hidden="true">↗</span></a>

@@ -33,13 +33,15 @@
   --color-charcoal: #18181B;
 }
 
-/* max-narrow: is up to 360px, max-phone: up to 600px, max-tablet: up to 900px, max-wide: up to 1100px */
+/* max-narrow: is up to 360px, max-phone: up to 600px, max-tablet: up to 900px, max-wide: up to 1100px,
+   max-menu: up to 1260px, where the longest translations of the menu no longer fit in one row */
 @theme {
   --breakpoint-*: initial;
   --breakpoint-narrow: 361px;
   --breakpoint-phone: 601px;
   --breakpoint-tablet: 901px;
   --breakpoint-wide: 1101px;
+  --breakpoint-menu: 1261px;
 }
 
 @layer base {

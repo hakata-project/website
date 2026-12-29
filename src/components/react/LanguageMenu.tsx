@@ -28,7 +28,7 @@ export default function LanguageMenu({ label, current, links }: Props) {
 
   return (
     <details ref={menu} id="languages" className="relative" onKeyDown={closeOnEscape}>
-      <summary className={`cursor-pointer list-none py-[9px] [&::-webkit-details-marker]:hidden ${arrow}`} aria-label={label}>
+      <summary className={`cursor-pointer list-none whitespace-nowrap py-[9px][&::-webkit-details-marker]:hidden ${arrow}`} aria-label={label}>
         {current.slice(0, 2).toUpperCase()}
       </summary>
       <div className="absolute top-full -right-3 z-[1] grid min-w-40 rounded-[10px] border border-line bg-pane p-1.5 [box-shadow:0_12px_32px_#0006]">
