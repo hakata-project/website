@@ -97,6 +97,7 @@
   "linuxText": "x86 64 bits. Les raccourcis de la traduction rapide fonctionnent avec X11 et KDE Plasma. GNOME 49 et 50 nécessitent l’extension fournie avec Hakata.",
   "macText": "15 ou version ultérieure. Au premier lancement, il faudra peut-être autoriser l’application dans Réglages Système → Confidentialité et sécurité.",
   "portable": "Version portable et sommes de contrôle",
+  "docs": "Documentation",
   "report": "Signaler un problème",
   "license": "Licence",
   "analytics": "Ce site compte les visites avec Cloudflare Web Analytics, sans cookies."

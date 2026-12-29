@@ -1,6 +1,6 @@
 ---
 import type { Language } from "../i18n";
-import { repository } from "../lib/links";
+import { docs, repository } from "../lib/links";
 
 interface Props {
   language: Language;
@@ -14,6 +14,7 @@ const link = "py-2.5";
   <div class="mx-auto w-[min(1240px,100%-40px)] border-t border-line pt-4">
     <p class="flex flex-wrap gap-x-7 gap-y-1 text-[15px] text-muted">
       <span class="mr-auto py-2.5 max-phone:basis-full">© 2026 <a href="https://github.com/regularentropy">regularentropy</a></span>
+      <a class={link} href={docs}>{t.docs}</a>
       <a class={link} href={repository}>GitHub</a>
       <a class={link} href={`${repository}/issues`}>{t.report}</a>
       <a class={link} href={`${repository}/blob/dev/LICENSE`}>{t.license}</a>

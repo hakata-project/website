@@ -97,6 +97,7 @@
   "linuxText": "64 位 x86。快速翻译的快捷键支持 X11 和 KDE Plasma。GNOME 49 和 50 需要安装 Hakata 自带的扩展。",
   "macText": "15 或更高版本。首次启动时，可能需要在“系统设置”→“隐私与安全性”中允许运行。",
   "portable": "便携版和校验和",
+  "docs": "文档",
   "report": "报告问题",
   "license": "许可证",
   "analytics": "本网站使用 Cloudflare Web Analytics 统计访问量，不使用 Cookie。"

@@ -97,6 +97,7 @@
   "linuxText": "x86, 64 Bit. Die Tastenkombinationen der Schnellübersetzung funktionieren mit X11 und KDE Plasma. GNOME 49 und 50 benötigen die in Hakata enthaltene Erweiterung.",
   "macText": "15 oder neuer. Beim ersten Start müssen Sie die App eventuell unter Systemeinstellungen → Datenschutz & Sicherheit erlauben.",
   "portable": "Portable Version und Prüfsummen",
+  "docs": "Dokumentation",
   "report": "Problem melden",
   "license": "Lizenz",
   "analytics": "Diese Website zählt Besuche mit Cloudflare Web Analytics, ohne Cookies."

@@ -1,6 +1,6 @@
 ---
 import { languages, pagePath, type Language } from "../i18n";
-import { repository } from "../lib/links";
+import { docs, repository } from "../lib/links";
 import LanguageMenu from "./react/LanguageMenu";
 import ThemeToggle from "./react/ThemeToggle";
 
@@ -29,7 +29,8 @@ const sections = [
     {sections.map(([href, label]) => <a class={`${link} max-tablet:flex-none max-tablet:focus-visible:-outline-offset-3`} href={href}>{label}</a>)}
   </div>
   <a class={link} href="#download">{t.download}</a>
-  <a class={`${link} rounded-none border-l border-line pl-[clamp(14px,6vw-40px,32px)] max-phone:hidden`} href={repository}>GitHub<span class="ml-[3px]" aria-hidden="true">↗</span></a>
+  <a class={`${link} rounded-none border-l border-line pl-[clamp(14px,6vw-40px,32px)] max-phone:hidden`} href={docs}>{t.docs}<span class="ml-[3px]" aria-hidden="true">↗</span></a>
+  <a class={`${link} max-phone:hidden`} href={repository}>GitHub<span class="ml-[3px]" aria-hidden="true">↗</span></a>
   <LanguageMenu
     client:load
     label={t.language}

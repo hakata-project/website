@@ -97,6 +97,7 @@
   "linuxText": "x86 de 64 bits. Los atajos de la traducción rápida funcionan con X11 y KDE Plasma. En GNOME 49 y 50 necesitas la extensión incluida en Hakata.",
   "macText": "15 o posterior. La primera vez, quizá tengas que permitir la aplicación en Ajustes del Sistema → Privacidad y seguridad.",
   "portable": "Versión portátil y sumas de verificación",
+  "docs": "Documentación",
   "report": "Informar de un problema",
   "license": "Licencia",
   "analytics": "Este sitio cuenta las visitas con Cloudflare Web Analytics, sin cookies."

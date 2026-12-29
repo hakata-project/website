@@ -97,6 +97,7 @@
   "linuxText": "64 ビット x86。クイック翻訳のショートカットは X11 と KDE Plasma で動作します。GNOME 49 と 50 では、Hakata に同梱の拡張機能が必要です。",
   "macText": "15 以降。初回起動時に、「システム設定」→「プライバシーとセキュリティ」でアプリの実行を許可する必要がある場合があります。",
   "portable": "ポータブル版とチェックサム",
+  "docs": "ドキュメント",
   "report": "問題を報告",
   "license": "ライセンス",
   "analytics": "このウェブサイトは Cloudflare Web Analytics で訪問数を計測しています。Cookie は使いません。"

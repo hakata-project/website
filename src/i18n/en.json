@@ -97,6 +97,7 @@
   "linuxText": "64-bit x86. The Quick Translate shortcuts work on X11 and KDE Plasma. GNOME 49 and 50 need the extension included with Hakata.",
   "macText": "15 or newer. The first time, you may need to allow the app in System Settings → Privacy & Security.",
   "portable": "Portable version and checksums",
+  "docs": "Docs",
   "report": "Report a problem",
   "license": "License",
   "analytics": "This website counts visits with Cloudflare Web Analytics, without cookies."
